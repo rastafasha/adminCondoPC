@@ -24,6 +24,13 @@
                                 </div>
                                 <!-- <input type="hidden" [(ngModel)]="id"> -->
                                 <button (click)="save()" class="btn btn-primary">Guardar</button>
+                                <br>
+                                <button type="button" class="btn btn-primary mt-2" (click)="sincronizarBcv()"
+                                    [disabled]="sincronizando">
+
+                                    <span *ngIf="!sincronizando">🔄 Actualizar Tasas BCV</span>
+                                    <span *ngIf="sincronizando">Iniciando...</span>
+                                </button>
                             </div>
                         </form>
                     </div>
@@ -40,15 +47,16 @@
                                     </thead>
 
                                     <tbody>
-                                        <ng-container *ngFor="let tipodepago of tasasbcv">
+                                        <ng-container *ngFor="let tasa of tasasbcv">
                                             <tr>
-                                                <td>{{tipodepago.precio_dia}}</td>
-                                                <td>{{tipodepago.createdAt|date}}</td>
+                                                <td>{{tasa.precio_dia}}</td>
+                                                <td>{{tasa.updatedAt|date}}</td>
+                                                
 
                                                 <td>
 
                                                     <a class="btn btn-outline-danger btn-sm" href="#"
-                                                        onclick="return false;" (click)="deleteTipoPago(tipodepago)"
+                                                        onclick="return false;" (click)="deleteTipoPago(tasa)"
                                                         title="Edit"><i class="fa fa-trash pl--0"></i></a>
                                                 </td>
                                             </tr>

@@ -33,15 +33,15 @@
 
         <div class="pt-2 border-top d-flex align-items-center justify-content-between" style="border-color: var(--kd-border) !important;">
           <a
-            routerLink="/dashboard/configuraciones"
+            routerLink="/dashboard/tasaBCV"
             class="kd-bcv-link small fw-medium text-decoration-none d-inline-flex align-items-center gap-1">
-            <span>Actualizar tasa</span>
+            <span>Editar tasa </span>
             <i class="fas fa-chevron-right" style="font-size: 0.68rem;"></i>
           </a>
 
           <button
             type="button"
-            (click)="getTasaDBcvdelDia()"
+            (click)="sincronizarBcv()"
             class="btn btn-sm border-0 p-1 text-secondary"
             title="Refrescar tasa">
             <i class="fas fa-sync-alt" style="font-size: 0.78rem;"></i>
@@ -64,9 +64,9 @@
         </div>
 
         <a
-          routerLink="/dashboard/configuraciones"
+          routerLink="/dashboard/tasaBCV"
           class="kd-btn-primary btn-sm w-100 d-inline-block text-center text-decoration-none py-2 mt-1 small">
-          Actualizar tasa ahora
+          Editar tasa ahora
         </a>
       </div>
     }

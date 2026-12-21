@@ -7,7 +7,7 @@ import { CommonModule, NgFor } from '@angular/common';
 import { BackButtnComponent } from '../../../shared/backButtn/backButtn.component';
 import { LoadingComponent } from '../../../shared/loading/loading.component';
 import { FormsModule } from '@angular/forms';
-
+import { switchMap, of, Observable, Subscription } from 'rxjs';
 @Component({
   selector: 'app-tasabcv',
   imports: [CommonModule, BackButtnComponent, LoadingComponent,
@@ -23,8 +23,10 @@ export class TasabcvComponent {
   uploadError!: string;
   precio_dia!: number;
   tipoSeleccionado: boolean = false;
+  sincronizando: boolean = false;
   title = 'Tasa de cambio BCV';
   isLoading: boolean = false;
+  private subTasa?: Subscription;
 
   constructor(
     private tasaBcvService: TasabcvService,
@@ -32,18 +34,41 @@ export class TasabcvComponent {
   ) { }
 
   ngOnInit(): void {
-    this.getTiposdePago();
+    this.getTasa();
     this.accountService.closeMenu();
+
+    // 2. Escucha cuando otro componente sincroniza o edita la tasa
+        this.subTasa = this.tasaBcvService.tasaActualizada$.subscribe(() => {
+          this.getTasa();
+        });
   }
 
+  ngOnDestroy(): void {
+      this.subTasa?.unsubscribe();
+    }
 
-  getTiposdePago() {
+
+  getTasa() {
     this.isLoading = true;
     this.tasaBcvService.getTasas().subscribe((resp: any) => {
       this.tasasbcv = resp;
       this.isLoading = false;
     });
   }
+
+  sincronizarBcv(): void {
+      this.sincronizando = true;
+  
+      this.tasaBcvService.actualizarTasasBcv().subscribe({
+        next: (resp) => {
+          this.sincronizando = false;
+        },
+        error: (err) => {
+          this.sincronizando = false;
+          console.error('Error al iniciar la sincronización:', err);
+        }
+      });
+    }
 
 
   save() {
@@ -63,7 +88,7 @@ export class TasabcvComponent {
           showConfirmButton: false,
           timer: 1500,
         });
-        this.getTiposdePago();
+        this.getTasa();
       });
   }
 
@@ -71,7 +96,7 @@ export class TasabcvComponent {
     this.tasaBcvService
       .deleteTasaBcv(tiposdepago.id)
       .subscribe((resp: any) => {
-        this.getTiposdePago();
+        this.getTasa();
       });
   }
 }

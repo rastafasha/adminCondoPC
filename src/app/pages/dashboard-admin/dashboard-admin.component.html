@@ -26,10 +26,14 @@
       <app-pwa-notif-installer></app-pwa-notif-installer>
 
       <button type="button" class="kd-btn-primary rounded-pill px-3 py-2 small d-inline-flex align-items-center gap-2"
-        data-bs-toggle="modal" data-bs-target="#modalNotificaciones" (click)="openNotificacionesModal()">
+        data-bs-toggle="modal" data-bs-target="#editNotificaciones" (click)="openNotificacionesModal()">
         <i class="fas fa-bullhorn"></i>
         <span>Nuevo Comunicado</span>
       </button>
+      <button class="btn btn-outline-primary btn-sm rounded-circle shadow-sm" (click)="instruccionesModal.open()"
+            title="Ayuda de la sección">
+            <i class="fas fa-question"></i>
+        </button>
     </div>
   </header>
 

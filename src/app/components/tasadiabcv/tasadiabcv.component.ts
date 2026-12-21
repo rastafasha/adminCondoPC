@@ -14,6 +14,7 @@ export class TasadiabcvComponent {
 
   isLoading:boolean = false;
   isProfile:boolean = false;
+  sincronizando:boolean = false;
   precio_dia!:number;
   precio_fecha!:Date;
   user:any;
@@ -36,4 +37,18 @@ export class TasadiabcvComponent {
       // console.log(resp);
     })
   }
+
+  sincronizarBcv(): void {
+      this.sincronizando = true;
+  
+      this.tasaBcvService.actualizarTasasBcv().subscribe({
+        next: (resp) => {
+          this.sincronizando = false;
+        },
+        error: (err) => {
+          this.sincronizando = false;
+          console.error('Error al iniciar la sincronización:', err);
+        }
+      });
+    }
 }
