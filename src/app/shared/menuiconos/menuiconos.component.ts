@@ -29,11 +29,12 @@ export class MenuiconosComponent implements OnInit {
 
 
   ngOnInit(): void {
-    // this.getUserProfile();
-    let USER = localStorage.getItem("user");
-    this.user = USER ? JSON.parse(USER) : null;
+  let USER = localStorage.getItem('user');
+  this.user = USER ? JSON.parse(USER) : null;
+  if (this.user) {
     this.uid = this.user.uid;
   }
+}
 
 
 }

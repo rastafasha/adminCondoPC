@@ -1,142 +1,229 @@
-<!-- =======| Main |======= -->
-<div class="container animated fadeInUp" id="main" class="main" role="main" name="users">
+<div class="kd-roles-section">
 
-    <div class="col-xs-12">
-        <app-backButtn [displaycomponent]="displaycomponent" [title]="title"></app-backButtn>
-        <div class="clear"></div>
-        <button class="btn btn-outline-primary btn-sm rounded-circle shadow-sm" (click)="instruccionesModal.open()"
-            title="Ayuda de la sección">
-            <i class="fas fa-question"></i>
-        </button>
-        <app-loading *ngIf="isLoading"></app-loading>
-        <div class="tab-content-set" *ngIf="!isLoading">
-            <ul class="nav">
-                <li>
-                    <a href="#" onclick="return false;" [ngClass]="{'active': option_selectedd == 1}"
-                        (click)="optionSelected(1)">
-                        <h3 class="btn btn-outline-info"> {{'Usuarios'}}</h3>
-                    </a>
-                </li>
-                <li>
-                    <a href="#" onclick="return false;" [ngClass]="{'active': option_selectedd == 2}"
-                        (click)="optionSelected(2)">
-                        <h3 class="btn btn-outline-info">{{'Usuarios Admin'}}</h3>
-                    </a>
-                </li>
-            </ul>
+  <!-- ==========================================
+       1. CABECERA DE SECCIÓN + SEGMENTED CONTROL
+       ========================================== -->
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div class="d-flex flex-column gap-2">
+      @if (displaycomponent !== 'none' && displaycomponent !== 'resumen') {
+        <app-backButtn [displaycomponent]="displaycomponent"></app-backButtn>
+      }
+
+      <div>
+        <div class="d-flex align-items-center gap-2">
+          <h2 class="h4 fw-bold mb-0" style="letter-spacing: -0.02em;">{{ title }}</h2>
+          <button
+            type="button"
+            class="btn btn-sm border-0 p-1 text-secondary"
+            (click)="instruccionesModal.open()"
+            title="Información de esta sección">
+            <i class="fas fa-info-circle"></i>
+          </button>
         </div>
-
-        <div *ngIf="option_selectedd == 1">
-            <section class="section dashboard" *ngIf="!isLoading">
-                <!-- usuarios -->
-                <div class="container">
-                    <div class="card recent-sales overflow-auto">
-                        <div class="card-body">
-                            <table class="table table-borderless datatable':'table table-borderless">
-                                <thead>
-                                    <tr>
-
-                                        <th>Username</th>
-                                        <th>email</th>
-                                        <th>Role</th>
-                                        <th>Role Edit</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr
-                                        *ngFor="let user of users | userRolePipe  |  paginate: { itemsPerPage: count, currentPage: p }">
-
-                                        <td><a [routerLink]="['/dashboard/user/', user.uid]">{{user.username}}</a></td>
-
-                                        <td>{{user.email}} </td>
-                                        <td>
-                                            <span class="badge bg-dark"
-                                                *ngIf="user.role === 'SUPERADMIN_ROLE'">SuperAdmin</span>
-                                            <span class="badge bg-primary"
-                                                *ngIf="user.role === 'ADMIN_ROLE'">Admin</span>
-                                            <span class="badge bg-danger"
-                                                *ngIf="user.role === 'USER_ROLE'">Invitado</span>
-                                        </td>
-                                        <td>
-                                            <select class="form-control" [(ngModel)]="user.role"
-                                                (change)="cambiarRole(user)">
-                                                <option value="SUPERADMIN_ROLE">Super Admin</option>
-                                                <option value="ADMIN_ROLE">Admin</option>
-                                                <option value="USER_ROLE">Invitado</option>
-                                            </select>
-                                        </td>
-                                    </tr>
-                                </tbody>
-
-                            </table>
-                            <pagination-controls (pageChange)="p = $event"></pagination-controls>
-
-
-                        </div>
-
-                    </div>
-                </div>
-                <!-- End usuarios -->
-
-            </section>
-        </div>
-        <div *ngIf="option_selectedd == 2">
-            <section class="section dashboard" *ngIf="!isLoading">
-                <!-- usuarios -->
-                <div class="container">
-                    <div class="card recent-sales overflow-auto">
-                        <div class="card-body">
-                            <table class="table table-borderless datatable':'table table-borderless">
-                                <thead>
-                                    <tr>
-
-                                        <th>Username</th>
-                                        <th>email</th>
-                                        <th>Role</th>
-                                        <th>Role Edit</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr
-                                        *ngFor="let user of users | adminRolesPipe  |  paginate: { itemsPerPage: count, currentPage: p }">
-
-                                        <td><a [routerLink]="['/dashboard/user/', user.uid]">{{user.username}}</a></td>
-
-                                        <td>{{user.email}} </td>
-                                        <td>
-                                            <span class="badge bg-dark"
-                                                *ngIf="user.role === 'SUPERADMIN_ROLE'">SuperAdmin</span>
-                                            <span class="badge bg-primary"
-                                                *ngIf="user.role === 'ADMIN_ROLE'">Admin</span>
-                                            <span class="badge bg-danger"
-                                                *ngIf="user.role === 'USER_ROLE'">Invitado</span>
-                                        </td>
-                                        <td>
-                                            <select class="form-control" [(ngModel)]="user.role"
-                                                (change)="cambiarRole(user)">
-                                                <option value="SUPERADMIN_ROLE">Super Admin</option>
-                                                <option value="ADMIN_ROLE">Admin</option>
-                                                <option value="USER_ROLE">Invitado</option>
-                                            </select>
-                                        </td>
-                                    </tr>
-                                </tbody>
-
-                            </table>
-                            <pagination-controls (pageChange)="p = $event"></pagination-controls>
-
-
-                        </div>
-
-                    </div>
-                </div>
-                <!-- End usuarios -->
-
-            </section>
-        </div>
-
-
+        <p class="small text-secondary mb-0">Asignación de permisos y niveles de acceso al panel</p>
+      </div>
     </div>
+
+    <!-- Segmented Control estilo iOS -->
+    <div class="kd-segmented-control">
+      <button
+        type="button"
+        class="kd-segment-btn"
+        [class.active]="option_selectedd === 1"
+        (click)="optionSelected(1)">
+        <i class="fas fa-users me-1"></i> Usuarios
+      </button>
+      <button
+        type="button"
+        class="kd-segment-btn"
+        [class.active]="option_selectedd === 2"
+        (click)="optionSelected(2)">
+        <i class="fas fa-user-shield me-1"></i> Usuarios Admin
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       2. TARJETA PRINCIPAL DE TABLAS
+       ========================================== -->
+  <div class="kd-card p-3 p-md-4">
+
+    @if (isLoading) {
+      <div class="py-5 text-center">
+        <app-loading></app-loading>
+      </div>
+    } @else {
+
+      <!-- ==========================================
+           TAB 1: USUARIOS (userRole pipe)
+           ========================================== -->
+      @if (option_selectedd === 1) {
+        <div class="table-responsive">
+          <table class="kd-table">
+            <thead>
+              <tr>
+                <th>Usuario</th>
+                <th>Email</th>
+                <th>Rol Actual</th>
+                <th class="text-end">Cambiar Rol</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (user of (users | userRolePipe) | paginate: { itemsPerPage: count, currentPage: p }; track user.uid) {
+                <tr>
+                  <!-- Usuario -->
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="kd-user-initial">
+                        {{ (user.username || 'U').slice(0, 1) | uppercase }}
+                      </div>
+                      <div class="fw-semibold" style="color: var(--kd-text-primary);">
+                        {{ user.username }}
+                      </div>
+                    </div>
+                  </td>
+
+                  <!-- Email -->
+                  <td>
+                    <span class="small text-secondary">{{ user.email }}</span>
+                  </td>
+
+                  <!-- Rol Actual -->
+                  <td>
+                    @if (user.role === 'SUPERADMIN_ROLE') {
+                      <span class="kd-badge kd-badge-neutral">SuperAdmin</span>
+                    } @else if (user.role === 'ADMIN_ROLE') {
+                      <span class="kd-badge kd-badge-success">Admin</span>
+                    } @else {
+                      <span class="kd-badge kd-badge-warning">Invitado</span>
+                    }
+                  </td>
+
+                  <!-- Selector de Edición de Rol -->
+                  <td class="text-end">
+                    <select
+                      [(ngModel)]="user.role"
+                      (change)="cambiarRole(user)"
+                      class="kd-role-select"
+                      aria-label="Seleccionar rol">
+                      <option value="SUPERADMIN">Super Admin</option>
+                      <option value="ADMIN">Admin</option>
+                      <option value="USER_ROLE">Invitado</option>
+                    </select>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="4" class="text-center py-5 text-secondary">
+                    No se encontraron usuarios en esta categoría.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        @if (((users | userRolePipe)?.length ?? 0) > count) {
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-3 mt-2 border-top" style="border-color: var(--kd-border) !important;">
+            <span class="small text-secondary kd-tabular">
+              Total: {{ (users | userRolePipe)?.length ?? 0 }} usuarios
+            </span>
+            <pagination-controls
+              (pageChange)="p = $event"
+              previousLabel="Anterior"
+              nextLabel="Siguiente">
+            </pagination-controls>
+          </div>
+        }
+      }
+
+      <!-- ==========================================
+           TAB 2: USUARIOS ADMIN (adminRoles pipe)
+           ========================================== -->
+      @if (option_selectedd === 2) {
+        <div class="table-responsive">
+          <table class="kd-table">
+            <thead>
+              <tr>
+                <th>Usuario</th>
+                <th>Email</th>
+                <th>Rol Actual</th>
+                <th class="text-end">Cambiar Rol</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (user of (users | adminRolesPipe) | paginate: { itemsPerPage: count, currentPage: p }; track user.uid) {
+                <tr>
+                  <!-- Usuario -->
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="kd-user-initial kd-admin-initial">
+                        {{ (user.username || 'A').slice(0, 1) | uppercase }}
+                      </div>
+                      <div class="fw-semibold" style="color: var(--kd-text-primary);">
+                        {{ user.username }}
+                      </div>
+                    </div>
+                  </td>
+
+                  <!-- Email -->
+                  <td>
+                    <span class="small text-secondary">{{ user.email }}</span>
+                  </td>
+
+                  <!-- Rol Actual -->
+                  <td>
+                    @if (user.role === 'SUPERADMIN_ROLE') {
+                      <span class="kd-badge kd-badge-neutral">SuperAdmin</span>
+                    } @else if (user.role === 'ADMIN_ROLE') {
+                      <span class="kd-badge kd-badge-success">Admin</span>
+                    } @else {
+                      <span class="kd-badge kd-badge-warning">Invitado</span>
+                    }
+                  </td>
+
+                  <!-- Selector de Edición de Rol -->
+                  <td class="text-end">
+                    <select
+                      [(ngModel)]="user.role"
+                      (change)="cambiarRole(user)"
+                      class="kd-role-select"
+                      aria-label="Seleccionar rol administrativo">
+                      <option value="SUPERADMIN">Super Admin</option>
+                      <option value="ADMIN">Admin</option>
+                      <option value="USER_ROLE">Invitado</option>
+                    </select>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="4" class="text-center py-5 text-secondary">
+                    No hay usuarios administrativos registrados.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        @if (((users | adminRolesPipe)?.length ?? 0) > count) {
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-3 mt-2 border-top" style="border-color: var(--kd-border) !important;">
+            <span class="small text-secondary kd-tabular">
+              Total: {{ (users | adminRolesPipe)?.length ?? 0 }} administradores
+            </span>
+            <pagination-controls
+              (pageChange)="p = $event"
+              previousLabel="Anterior"
+              nextLabel="Siguiente">
+            </pagination-controls>
+          </div>
+        }
+      }
+
+    }
+  </div>
+
+  <!-- Modal Informativo (Intacto) -->
+  <app-modalinfo-tipos-pago [info]="info" sectionId="roles" #instruccionesModal></app-modalinfo-tipos-pago>
+
 </div>
-<!--/main-->
-<app-modalinfo-tipos-pago [info]="info" sectionId="roles" #instruccionesModal></app-modalinfo-tipos-pago>

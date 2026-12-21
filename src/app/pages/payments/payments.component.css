@@ -1,53 +1,102 @@
-.imagecircle{
-    width:40px; 
-    height:40px;
-    padding: 2px;
-    border: 1px solid #ccc;
-    margin-top: 5px;
-    border-radius: 100px;
+/* Segmented Control (Pagos / Gráficos) */
+.kd-segmented-control {
+  background-color: var(--kd-bg-subtle);
+  border-radius: 12px;
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
 }
 
-
-.tab-content-set {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-
+.kd-segment-btn {
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+  color: var(--kd-text-secondary);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 7px 14px;
+  transition: var(--kd-transition);
 }
 
-
-.tab-content-set .nav {
-    display: flex;
-    align-items: center;
-    padding: 6px;
-    gap: 15px;
+.kd-segment-btn.active {
+  background-color: var(--kd-bg-surface);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  color: var(--kd-text-primary);
+  font-weight: 600;
 }
 
-.tab-content-set .nav li {
-    display: flex;
-    padding: 5px;
-    font-size: 14px;
-    color: #333;
-    gap: 15px;
+/* Barra de Filtros Suave */
+.kd-filter-bar {
+  background-color: var(--kd-bg-subtle);
+  border: 1px solid var(--kd-border);
 }
 
-.tab-content-set .nav li a {
-    color: #333;
-    text-decoration: none;
+.kd-input-sm {
+  background-color: var(--kd-bg-surface);
+  border-radius: 10px;
+  font-size: 0.88rem;
+  padding: 9px 14px;
 }
 
-.tab-content-set .active {
-    color: #b02b2b !important;
+.kd-search-icon {
+  color: var(--kd-text-tertiary);
+  font-size: 0.85rem;
+  left: 16px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
-.btn-outline-primary.rounded-circle {
-  width: 32px;
-  height: 32px;
-  display: flex;
+/* Select de Estado Estilo Píldora iOS */
+.kd-status-select {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 14px;
+  text-align: center;
+  transition: var(--kd-transition);
+}
+
+.kd-status-select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--kd-accent-soft);
+}
+
+.status-aprobado {
+  background-color: var(--kd-success-soft);
+  color: var(--kd-success);
+}
+
+.status-pendiente {
+  background-color: var(--kd-warning-soft);
+  color: var(--kd-warning);
+}
+
+.status-rechazado {
+  background-color: var(--kd-danger-soft);
+  color: var(--kd-danger);
+}
+
+/* Botón Acción Ojo */
+.kd-action-btn {
   align-items: center;
+  background: var(--kd-bg-subtle);
+  border: none;
+  border-radius: 10px;
+  color: var(--kd-text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  height: 34px;
   justify-content: center;
-  border-width: 2px;
-  font-weight: bold;
+  transition: var(--kd-transition);
+  width: 34px;
+}
+
+.kd-action-btn:hover {
+  background: var(--kd-accent-soft);
+  color: var(--kd-accent);
 }

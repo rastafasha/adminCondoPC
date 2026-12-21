@@ -1,4 +1,4 @@
-import { Component, NgZone, OnInit } from '@angular/core';
+import { Component, NgZone, OnInit, signal } from '@angular/core';
 import { FormBuilder, Validators, FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
 import Swal from 'sweetalert2';
 import { Router, RouterLink, RouterModule } from '@angular/router';
@@ -13,11 +13,13 @@ import { LoadingComponent } from '../../shared/loading/loading.component';
 
 @Component({
   selector: 'app-login',
-  imports:[CommonModule, LoadingComponent, ReactiveFormsModule, RouterLink],
+  imports:[CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent implements OnInit {
+
+  activeTab = signal<'login' | 'register'>('login');
 
   errors: any = null;
   roles: string[] = [];

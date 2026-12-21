@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router, ActivatedRoute, RouterLink } from '@angular/router';
 import { ProfileService } from '../../services/profile.service';
 import { UserService } from '../../services/user.service';
 import { Profile } from '../../models/profile';
@@ -9,9 +9,10 @@ import { ImagenPipe } from '../../pipes/imagen.pipe';
 
 @Component({
   selector: 'app-header',
-  imports: [CommonModule, ImagenPipe],
+  standalone: true,
+  imports: [CommonModule, ImagenPipe, RouterLink],
   templateUrl: './header.component.html',
-  styles: []
+  styleUrls: ['./header.component.css']
 })
 export class HeaderComponent implements OnInit {
 
@@ -20,99 +21,85 @@ export class HeaderComponent implements OnInit {
   userprofile!: any;
   user: User;
   error!: string;
-  id:any;
+  id: any;
   profile!: Profile;
+
+  menuOpen = false;
+  isDarkMode = false;
 
   constructor(
     private usuarioService: UserService,
     private router: Router,
     private profileService: ProfileService,
-    ) {
-      this.user = usuarioService.usuario;
-    }
+  ) {
+    this.user = usuarioService.usuario;
+  }
 
   ngOnInit() {
-    let USER = localStorage.getItem("user");
+    let USER = localStorage.getItem('user');
     this.user = USER ? JSON.parse(USER) : null;
-    // console.log(this.user);
-    if(!this.user || !this.user.uid || this.user.uid == null || this.user.uid == undefined){
+
+    if (!this.user || !this.user.uid) {
       this.router.navigateByUrl('/login');
-    }
-      this.id = this.user.uid;
-    //verifica que se hallan logueado
-    if(!this.user || !this.user.uid){
-      this.router.navigateByUrl('/login');
+      return;
     }
 
+    this.id = this.user.uid;
     this.listar();
-    // localStorage.setItem('dark', 'dark');
-    
+
     if (localStorage.getItem('dark')) {
-      this.darkmode('dark');
+      this.applyDarkTheme(true);
     }
   }
 
-  
-
-
-  listar(){
+  listar() {
     this.profileService.listarUsuario(this.user.uid).subscribe(
-      response =>{
+      response => {
         this.profile = response;
       }
     );
-    
   }
 
-  openModal(){
-    var modalcart = document.getElementsByClassName("dropdown-menu");
-      for (var i = 0; i<modalcart.length; i++) {
-         modalcart[i].classList.toggle("show");
-      }
+  toggleUserMenu() {
+    this.menuOpen = !this.menuOpen;
   }
 
-
-  openMenu(){
-
-    var menuLateral = document.getElementsByClassName("mini-sidebar");
-      for (var i = 0; i<menuLateral.length; i++) {
-         menuLateral[i].classList.toggle("show-sidebar");
-      }
+  openMenu() {
+    const menuLateral = document.getElementsByClassName('mini-sidebar');
+    for (let i = 0; i < menuLateral.length; i++) {
+      menuLateral[i].classList.toggle('show-sidebar');
+    }
   }
 
-  
-
-  logout(){
+  logout() {
+    this.menuOpen = false;
     this.usuarioService.logout();
   }
 
-  darkmode(dark:string){
-    let body = document.querySelector('body');
-    let header = document.querySelector('header');
-    let aside = document.querySelector('aside');
+  darkmode(dark: string) {
+    const nextState = !this.isDarkMode;
+    this.applyDarkTheme(nextState, dark);
+  }
 
-    const classExists = document.getElementsByClassName(
-      'dark'
-     ).length > 0;
+  private applyDarkTheme(enable: boolean, storageValue: string = 'dark') {
+    this.isDarkMode = enable;
+    const body = document.querySelector('body');
+    const header = document.querySelector('header');
+    const aside = document.querySelector('aside');
 
-    var dayNight = document.getElementsByClassName("dayNight");
-      for (var i = 0; i<dayNight.length; i++) {
-        dayNight[i].classList.toggle("active");
-        body?.classList.toggle('dark');
-        header?.classList.toggle('dark');
-        aside?.classList.toggle('dark');
-
-      }
-      // localStorage.setItem('dark', dark);
-
-      if (classExists) {
-        localStorage.removeItem('dark');
-        // console.log('✅ class exists on page, removido');
-      } else {
-        localStorage.setItem('dark', dark);
-        // console.log('⛔️ class does NOT exist on page, agregado');
-      }
-      // console.log('Pulsado');
+    if (enable) {
+      body?.classList.add('dark');
+      header?.classList.add('dark');
+      aside?.classList.add('dark');
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem('dark', storageValue);
+    } else {
+      body?.classList.remove('dark');
+      header?.classList.remove('dark');
+      aside?.classList.remove('dark');
+      document.documentElement.setAttribute('data-theme', 'light');
+      localStorage.removeItem('dark');
+    }
   }
 
 

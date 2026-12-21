@@ -1,57 +1,89 @@
-<!-- =======| Main |======= -->
-<div class="container " id="main" class="main" role="main ">
-    <div class="col-xs-12 ">
-        <!-- Page Title -->
-        <div class="pagetitle animated fadeIn">
-            <div class="left">
-                <h1><i class="bx bxs-user-account"></i> {{title}}</h1>
-                <nav>
-                    <ol class="breadcrumb">
-                        <!-- <li class="breadcrumb-item"><a routerLink="/"><i class="bi bi-house"></i> Inicio</a></li> -->
-                        <li class="breadcrumb-item active">{{title}}</li>
-                    </ol>
-                </nav>
-            </div>
-            <app-tasadiabcv></app-tasadiabcv>
-            <div class="right shadow animated fadeIn ">
-                <p>Bienvenido: {{user.username}}!</p>
+<div class="kd-dashboard-wrapper">
 
-                <span class="badge bg-dark" *ngIf="user.role === 'SUPERADMIN_ROLE'">SuperAdmin</span>
-                <span class="badge bg-primary" *ngIf="user.role === 'ADMIN_ROLE'">Admin</span>
-                <h5 style="text-align: right; padding-top: 10px;">Ten un Excelente y Productivo día!</h5>
-            </div>
-        </div>
-        <div class="clear"></div>
-        <div class="row mt-3">
-            <div class="d-flex justify-content-end gap-3">
-                <div class="btn btn-primary" data-toggle="tooltip" title="Enviar Notificaciones"
-                    (click)="openNotificacionesModal()" href="javascript:void(0)" data-bs-toggle="modal"
-                    data-bs-target="#editNotificaciones">
-                    <i class="fas fa-bullhorn"></i>
-                </div>
-                <button class="btn btn-outline-primary btn-sm rounded-circle shadow-sm" (click)="instruccionesModal.open()"
-            title="Ayuda de la sección">
-            <i class="fas fa-question"></i>
-        </button>
-            </div>
-        </div>
-        <div class="clear"></div>
-        <br>
-        <!-- acceso iconos -->
-        <app-menuiconos></app-menuiconos>
-        <!-- acceso iconos -->
-        <!-- <app-project-list [displaycomponent]="displaycomponent" [limit]="limit"></app-project-list> -->
-        <app-payments [displaycomponent]="displaycomponent" [limit]="limit" [ngClass]="botonpagos" [displaycomponent]="'resumen'"  ></app-payments>
-        <!-- End Page Title -->
-
-
+  <!-- ==========================================
+       1. CABECERA DE BIENVENIDA ESTILO APPLE
+       ========================================== -->
+  <header class="d-flex flex-wrap justify-content-between align-items-start align-items-md-center gap-3 mb-4">
+    <div>
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="text-secondary small fw-medium">{{ title }}</span>
+        @if (user?.role === 'SUPERADMIN_ROLE') {
+        <span class="kd-badge kd-badge-neutral py-0 px-2" style="font-size: 0.7rem;">SuperAdmin</span>
+        } @else if (user?.role === 'ADMIN_ROLE') {
+        <span class="kd-badge kd-badge-success py-0 px-2" style="font-size: 0.7rem;">Admin</span>
+        }
+      </div>
+      <h1 class="h3 fw-bold mb-1" style="letter-spacing: -0.02em;">
+        Hola, {{ user?.username }}
+      </h1>
+      <p class="text-secondary small mb-0">
+        Ten un excelente y productivo día. Aquí tienes el resumen operativo de tu condominio.
+      </p>
     </div>
 
+    <!-- Acciones Rápidas (Instalador PWA + Botón Notificación/Cartelera) -->
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <app-pwa-notif-installer></app-pwa-notif-installer>
 
+      <button type="button" class="kd-btn-primary rounded-pill px-3 py-2 small d-inline-flex align-items-center gap-2"
+        data-bs-toggle="modal" data-bs-target="#modalNotificaciones" (click)="openNotificacionesModal()">
+        <i class="fas fa-bullhorn"></i>
+        <span>Nuevo Comunicado</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. FILA BENTO SUPERIOR: TASA BCV + ACCESOS RÁPIDOS
+       ========================================== -->
+  <div class="row g-3 g-md-4 mb-4">
+    <!-- Tarjeta Tasa del Día BCV -->
+    <div class="col-12 col-lg-5 col-xl-4">
+      <div class="kd-card h-100 d-flex flex-column justify-content-between">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="small fw-semibold text-secondary text-uppercase" style="letter-spacing: 0.04em;">
+            Indicador Cambiario
+          </span>
+          <span class="kd-badge kd-badge-neutral">BCV Oficial</span>
+        </div>
+        <div class="kd-bcv-slot">
+          <app-tasadiabcv></app-tasadiabcv>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjeta Accesos Directos (Tu componente app-menuiconos) -->
+    <div class="col-12 col-lg-7 col-xl-8">
+      <div class="kd-card h-100 d-flex flex-column justify-content-between">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h2 class="h6 fw-semibold mb-0">Accesos Rápidos</h2>
+            <p class="small text-secondary mb-0">Atajos operativos de administración</p>
+          </div>
+        </div>
+        <div class="kd-quick-links-slot">
+          <app-menuiconos></app-menuiconos>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       3. SECCIÓN PRINCIPAL: GESTIÓN DE PAGOS
+       ========================================== -->
+  <section class="kd-card p-0 overflow-hidden mb-4">
+    <div class="p-3 p-md-4">
+      <app-payments [displaycomponent]="displaycomponent" [limit]="limit" [ngClass]="botonpagos"
+        [displaycomponent]="'resumen'"></app-payments>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       4. MODALES GLOBALES DEL DASHBOARD (Intactos)
+       ========================================== -->
+  <app-modal-inicial sectionId="dashadmin" #instruccionesModal></app-modal-inicial>
+  <app-modal-notificaciones [notificacionSeleccionado]="notificacionSeleccionado"
+    (closeModal)="onCloseModal()"></app-modal-notificaciones>
+  <app-pwa-notif-installer></app-pwa-notif-installer>
 
 </div>
-<!--/main-->
-<app-modal-inicial sectionId="dashadmin" #instruccionesModal></app-modal-inicial>
-<app-modal-notificaciones [notificacionSeleccionado]="notificacionSeleccionado"
-    (closeModal)="onCloseModal()"></app-modal-notificaciones>
-<app-pwa-notif-installer></app-pwa-notif-installer>

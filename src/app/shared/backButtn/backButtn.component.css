@@ -1,0 +1,32 @@
+.kd-back-pill {
+  align-items: center;
+  background-color: var(--kd-bg-surface);
+  border: 1px solid var(--kd-border);
+  border-radius: 999px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  color: var(--kd-accent);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 0.86rem;
+  font-weight: 500;
+  gap: 6px;
+  padding: 7px 14px;
+  transition: var(--kd-transition);
+}
+
+.kd-back-pill i {
+  font-size: 0.75rem;
+}
+
+.kd-back-pill:hover {
+  background-color: var(--kd-accent-soft);
+  border-color: transparent;
+  transform: translateX(-2px);
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  color: var(--kd-text-tertiary);
+  content: "›";
+  font-size: 0.9rem;
+  line-height: 1;
+}

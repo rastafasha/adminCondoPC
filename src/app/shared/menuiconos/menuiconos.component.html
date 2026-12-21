@@ -1,42 +1,47 @@
-<ng-template #loading>
-    <div id="contenedor_carga">
-        <div id="carga"></div>
-    </div>
-</ng-template>
+<div class="row g-2 g-md-3">
 
-<div *ngIf="user.role === 'SUPERADMIN_ROLE'|| user.role === 'ADMIN_ROLE' ">
-    <div class="acces-icons animated fadeIn container">
-        
-        
-        <a class="nav-link collapsed cursor" routerLink="/dashboard/payments">
-            <div class="icontext shadow">
-               <i class="fas fa-chart-pie"></i>
-                <h3>Pagos</h3>
-            </div>
-        </a>
-       
-        <a class="nav-link collapsed cursor" routerLink="/dashboard/facturacion">
+  <!-- Acceso: Pagos -->
+  <div class="col-6 col-sm-3">
+    <a routerLink="/dashboard/pagos" class="kd-shortcut-tile">
+      <div class="kd-shortcut-icon kd-icon-blue">
+        <i class="fas fa-credit-card"></i>
+      </div>
+      <div class="kd-shortcut-label">Pagos</div>
+      <div class="kd-shortcut-sub">Conciliar reportes</div>
+    </a>
+  </div>
 
-            <div class="icontext shadow">
-                <i class="fas fa-chart-line"></i>
-                <h3>Facturación</h3>
-            </div>
-        </a>
-        <a class="nav-link collapsed cursor"  routerLink="/dashboard/users">
+  <!-- Acceso: Facturación -->
+  <div class="col-6 col-sm-3">
+    <a routerLink="/dashboard/facturacion" class="kd-shortcut-tile">
+      <div class="kd-shortcut-icon kd-icon-green">
+        <i class="fas fa-file-invoice-dollar"></i>
+      </div>
+      <div class="kd-shortcut-label">Facturación</div>
+      <div class="kd-shortcut-sub">Recibos e IVA</div>
+    </a>
+  </div>
 
-            <div class="icontext shadow">
-                <i class="fas fa-users"></i>
-                <h3>Usuarios</h3>
-            </div>
-        </a>
-        
-        <a class="nav-link collapsed cursor"  routerLink="/dashboard/configuraciones">
+  <!-- Acceso: Usuarios -->
+  <div class="col-6 col-sm-3">
+    <a routerLink="/dashboard/usuarios" class="kd-shortcut-tile">
+      <div class="kd-shortcut-icon kd-icon-indigo">
+        <i class="fas fa-users"></i>
+      </div>
+      <div class="kd-shortcut-label">Usuarios</div>
+      <div class="kd-shortcut-sub">Propietarios y roles</div>
+    </a>
+  </div>
 
-            <div class="icontext shadow">
-                <i class="fas fa-cogs"> </i>
-                <h3>Configuraciones</h3>
-            </div>
-        </a>
+  <!-- Acceso: Configuraciones -->
+  <div class="col-6 col-sm-3">
+    <a routerLink="/dashboard/configuraciones" class="kd-shortcut-tile">
+      <div class="kd-shortcut-icon kd-icon-gray">
+        <i class="fas fa-sliders-h"></i>
+      </div>
+      <div class="kd-shortcut-label">Configuraciones</div>
+      <div class="kd-shortcut-sub">Cuentas y tasa BCV</div>
+    </a>
+  </div>
 
-    </div>
 </div>

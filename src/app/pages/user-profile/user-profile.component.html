@@ -1,339 +1,459 @@
-<!-- =======| Main |======= -->
-<div class="container animated fadeInUp" id="main" class="main" role="main" name="profile">
+<div class="kd-user-profile-section">
 
-    <div class="col-xs-12">
-        <app-backButtn [displaycomponent]="displaycomponent" [title]="title"></app-backButtn>
-        <div class="clear"></div>
-        <app-loading *ngIf="isLoading"></app-loading>
+  <!-- ==========================================
+       1. NAVEGACIÓN SUPERIOR
+       ========================================== -->
+  <app-backButtn [displaycomponent]="displaycomponent" [title]="title"></app-backButtn>
 
-        <div class="alert alert-info" *ngIf="!profile && !isLoading">
-            <h4>Usuario sin Perfil</h4>
-            <p>Este Usuario no tiene ó no ha completado su perfil</p>
-        </div>
-
-        <section class="section profile" *ngIf="profile">
-            <div class="row">
-                <div class="col-xl-3" *ngIf="!isLoading">
-
-                    <div class="card">
-                        <div class="card-body profile-card pt-4 d-flex flex-column align-items-center">
-
-                            <div *ngIf="profile">
-                                <img [src]="(profile.img ?? '') | imagenPipe: 'profiles'" class="rounded-circle">
-                            </div>
-
-                            <h3>{{user.username}}</h3>
-                            <p>{{user.email}}</p>
-                            <p>{{user.numdoc}}</p>
-                            <h3>
-                                <span class="badge bg-dark" *ngIf="user.role === 'SUPERADMIN_ROLE'">SuperAdmin</span>
-                                <span class="badge bg-primary" *ngIf="user.role === 'ADMIN_ROLE'">Admin</span>
-                                <span class="badge bg-secondary" *ngIf="user.role === 'USER_ROLE'">Cliente</span>
-                            </h3>
-
-                            <a routerLink="/dashboard/rolesconf">
-                                <button class="btn btn-outline-primary btn-sm">Modificar Rol</button>
-                            </a>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="col-xl-9" *ngIf="!isLoading">
-
-                    <div class="card">
-                        <div class="card-body pt-3">
-
-                            <div class="tab-content-set">
-                                <ul class="nav">
-                                    <li>
-                                        <a href="#" onclick="return false;"
-                                            [ngClass]="{'active': option_selectedd == 1}" (click)="optionSelected(1)">
-                                            <h3 class="btn btn-outline-info"> {{'Detalles'}}</h3>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="#" onclick="return false;"
-                                            [ngClass]="{'active': option_selectedd == 2}" (click)="optionSelected(2)">
-                                            <h3 class="btn btn-outline-info">{{'Historial Facturas'}}</h3>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <!-- perfil de usuario -->
-                            <div *ngIf="option_selectedd == 1">
-                                 <div *ngIf="!profile">
-                                        <p>Complete su perfil</p>
-                                    </div>
-                                    <div class="col-xs-12">
-                                        <div *ngIf="profile">
-                                            <!-- informacion del perfil -->
-                                            <div class="row">
-                                                <div class="col-xs-6 col-sm-6 col-md-4 b-r">
-                                                    <div class="col-12  label"><i class="bi bi-person-circle"></i>
-                                                        Nombre</div>
-                                                    <div class="col-12  info">{{profile.first_name}}</div>
-                                                </div>
-                                                <div class="col-xs-6 col-sm-6 col-md-4 b-r">
-                                                    <div class="col-12  label"><i class="bi bi-person-circle"></i>
-                                                        Apellido</div>
-                                                    <div class="col-12  info">{{profile.last_name}}</div>
-                                                </div>
-                                                <div class="col-xs-6 col-sm-6 col-md-3 b-r">
-                                                    <div class="col-12  label">
-                                                        <i class="bi bi-telephone"></i> Móvil
-                                                    </div>
-
-                                                    <div class="col-12  info">
-                                                        <a href="tel:{{profile.telmovil}}" target="_blank">
-                                                            {{profile.telmovil}}
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                                <div class="col-xs-6 col-sm-6 col-md-3 b-r" *ngIf="profile.telhome">
-                                                    <div class="col-12  label">
-                                                        <i class="bi bi-telephone"></i> Oficina | Casa
-                                                    </div>
-                                                    <div class="col-12  info">
-                                                        <a href="tel:{{profile.telhome}}" target="_blank">
-                                                            {{profile.telhome}}
-                                                        </a>
-                                                    </div>
-                                                </div>
-
-                                            </div>
-                                            <hr>
-                                            <!-- Estatus Financiero -->
-                                            <div class="row">
-
-                                                <div class="col-xs-6 col-sm-6 col-md-3 b-r"
-                                                    *ngIf="user.role === 'USER_ROLE'">
-                                                    <div class="col-12  label">
-                                                        <i class="bi bi-telephone"></i> Estatus Financiero
-                                                    </div>
-                                                    <div class="col-12  info">
-                                                        <span class="badge bg-success"
-                                                            *ngIf="profile.statusFinanciero === 'AL_DIA'">Al día</span>
-                                                        <span class="badge bg-danger"
-                                                            *ngIf="profile.statusFinanciero === 'MOROSO'">Moroso</span>
-                                                        <span class="badge bg-warning"
-                                                            *ngIf="profile.statusFinanciero === 'EN_REVISION'">En
-                                                            Revisión</span>
-                                                    </div>
-                                                </div>
-                                                <div class="col-xs-6 col-sm-6 col-md-3 b-r"
-                                                    *ngIf="profile.deudaTotalAcumulada > 0">
-                                                    <div class="col-12  label">
-                                                        <i class="bi bi-telephone"></i> Deuda Total Acumulada
-                                                    </div>
-                                                    <div class="col-12  info">
-                                                        {{profile.deudaTotalAcumulada |
-                                                        currency:'Bs.':'symbol':'1.2-2'}}
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <hr *ngIf="user.role === 'USER_ROLE'">
-                                            <!-- informacion de propiedades -->
-                                            <!-- Residencia -->
-                                            <div class="row" *ngIf="profile.haveResidencia === true ">
-                                                <div class="col-xs-12 ">
-                                                    <div class="col-12  label"><i class="bi bi-file-text"></i>
-                                                        Residencia(s)
-                                                    </div>
-                                                    <div class="col-12 ">
-                                                        <table
-                                                            class="table table-borderless datatable table-responsive">
-                                                            <thead>
-                                                                <tr>
-                                                                    <th scope="col">Edificio</th>
-                                                                    <th scope="col">Letra</th>
-                                                                    <th scope="col">Piso</th>
-                                                                    <th scope="col">Acciones</th>
-                                                                </tr>
-                                                            </thead>
-                                                            <tbody>
-                                                                <tr *ngFor="let res of residencia">
-                                                                    <th scope="row">{{res.edificio}}</th>
-                                                                    <td>{{res.letra}}</td>
-                                                                    <td>{{res.piso}}</td>
-                                                                    <td>
-                                                                        <div class="btn btn-outline-primary btn-sm"
-                                                                            (click)="openEditModal(res, 'residencia')"
-                                                                            href="javascript:void(0)"
-                                                                            data-bs-toggle="modal"
-                                                                            data-bs-target="#editFactura">
-                                                                            Facturar
-                                                                        </div>
-                                                                        <div class="btn btn-outline-primary btn-sm"
-                                                                            (click)="eliminarPropiedad(res, 'residencia')"
-                                                                            href="javascript:void(0)">
-                                                                            Eliminar Propiedad
-                                                                        </div>
-                                                                    </td>
-                                                                </tr>
-                                                            </tbody>
-                                                        </table>
-
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <hr *ngIf="profile.haveResidencia === true ">
-                                            <!-- Oficina -->
-                                            <div class="row" *ngIf="profile.haveOficina === true ">
-                                                <div class="col-xs-12">
-                                                    <div class="col-12  label"><i class="bi bi-file-text"></i>
-                                                        Oficina(s)
-                                                    </div>
-                                                    <div class="col-12 ">
-                                                        <table
-                                                            class="table table-borderless datatable table-responsive">
-                                                            <thead>
-                                                                <tr>
-                                                                    <th scope="col">Edificio</th>
-                                                                    <th scope="col">Letra</th>
-                                                                    <th scope="col">Piso</th>
-                                                                    <th scope="col">Acciones</th>
-                                                                </tr>
-                                                            </thead>
-                                                            <tbody>
-                                                                <tr *ngFor="let res of oficina">
-                                                                    <th scope="row">{{res.edificio}}</th>
-                                                                    <td>{{res.letra}}</td>
-                                                                    <td>{{res.piso}}</td>
-                                                                    <td>
-                                                                        <div class="btn btn-outline-primary btn-sm"
-                                                                            (click)="openEditModal(res, 'oficina')"
-                                                                            href="javascript:void(0)"
-                                                                            data-bs-toggle="modal"
-                                                                            data-bs-target="#editFactura">
-                                                                            Facturar
-                                                                        </div>
-                                                                        <div class="btn btn-outline-primary btn-sm"
-                                                                            (click)="eliminarPropiedad(res, 'oficina')"
-                                                                            href="javascript:void(0)">
-                                                                            Eliminar Propiedad
-                                                                        </div>
-                                                                    </td>
-                                                                </tr>
-                                                            </tbody>
-                                                        </table>
-
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <hr *ngIf="profile.haveOficina === true ">
-                                            <!-- Local -->
-                                            <div class="row" *ngIf="profile.haveLocal === true ">
-                                                <div class="col-xs-12  ">
-                                                    <div class="col-12  label"><i class="bi bi-file-text"></i>
-                                                        Local(s)
-                                                    </div>
-                                                    <div class="col-12 ">
-                                                        <table
-                                                            class="table table-borderless datatable table-responsive">
-                                                            <thead>
-                                                                <tr>
-                                                                    <th scope="col">Edificio</th>
-                                                                    <th scope="col">Letra</th>
-                                                                    <th scope="col">Piso</th>
-                                                                    <th scope="col">Acciones</th>
-                                                                </tr>
-                                                            </thead>
-                                                            <tbody>
-                                                                <tr *ngFor="let res of local">
-                                                                    <th scope="row">{{res.edificio}}</th>
-                                                                    <td>{{res.letra}}</td>
-                                                                    <td>{{res.piso}}</td>
-                                                                    <td>
-                                                                        <div class="btn btn-outline-primary btn-sm"
-                                                                            (click)="openEditModal(res, 'local')"
-                                                                            href="javascript:void(0)"
-                                                                            data-bs-toggle="modal"
-                                                                            data-bs-target="#editFactura">
-                                                                            Facturar
-                                                                        </div>
-                                                                        <div class="btn btn-outline-primary btn-sm"
-                                                                            (click)="eliminarPropiedad(res, 'local')"
-                                                                            href="javascript:void(0)">
-                                                                            Eliminar Propiedad
-                                                                        </div>
-                                                                    </td>
-                                                                </tr>
-                                                            </tbody>
-                                                        </table>
-
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <hr *ngIf="profile.haveLocal === true ">
-                                        </div>
-                                    </div>
-                            </div>
-                            <!-- historial de factuas -->
-                            <div *ngIf="option_selectedd == 2">
-                                <div class="table-responsive">
-                                        <pagination-controls (pageChange)="p = $event"></pagination-controls>
-                                        <table class="table table-borderless datatable">
-                                            <thead>
-                                                <tr>
-                                                    <th scope="col">Nro Factura</th>
-                                                    <th scope="col">Mes</th>
-                                                    <th scope="col">Año</th>
-                                                    <th scope="col">Aplica Retención </th>
-                                                    <th scope="col">Monto Retención </th>
-                                                    <th scope="col">Monto Pagar </th>
-                                                    <th scope="col">Estado</th>
-                                                    <th scope="col">Creado</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr
-                                                    *ngFor="let factura of facturas |  paginate: { itemsPerPage: count, currentPage: p }">
-
-                                                    <th scope="row">
-                                                        <a (click)="openViewModalFactura(factura)"
-                                                            href="javascript:void(0)" data-bs-toggle="modal"
-                                                            data-bs-target="#viewFactura">{{factura.nroFactura}}</a>
-                                                    </th>
-
-                                                    <td>{{factura.mes}}</td>
-                                                    <td>{{factura.anio}}</td>
-                                                    <td>
-                                                        <span class="badge bg-success"
-                                                            *ngIf="factura.aplicaRetencion === true">Si</span>
-                                                        <span class="badge bg-danger"
-                                                            *ngIf="factura.aplicaRetencion === false">No</span>
-                                                    </td>
-                                                    <td>{{factura.montoRetencion|currency:'Bs.'}}</td>
-                                                    <td>{{factura.totalPagar|currency:'Bs.'}}</td>
-                                                    <td>
-                                                        <span class="badge bg-success"
-                                                            *ngIf="factura.estado === 'PAGADO'">Pagado</span>
-                                                        <span class="badge bg-warning"
-                                                            *ngIf="factura.estado === 'PENDIENTE'">Pendiente</span>
-                                                        <span class="badge bg-danger"
-                                                            *ngIf="factura.estado === 'ANULADO'">Anulado</span>
-                                                    </td>
-                                                    <td>{{factura.createdAt | date:'MMM d, y, h:mm:ss a'}}</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                        <pagination-controls (pageChange)="p = $event"></pagination-controls>
-                                    </div>
-                            </div>
-                            
-
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
+  @if (isLoading) {
+    <div class="py-5 text-center">
+      <app-loading></app-loading>
     </div>
+  } @else {
 
-</div>
-<!--/main-->
-<app-modal-info-factura [paymentSeleccionado]="paymentSeleccionado"
+    <div class="row g-3 g-md-4">
+
+      <!-- ==========================================
+           2. COLUMNA IZQUIERDA: TARJETA DE IDENTIDAD
+           ========================================== -->
+      <div class="col-12 col-lg-4">
+        <div class="kd-card text-center h-100 d-flex flex-column justify-content-between">
+          <div>
+            <!-- Avatar -->
+            <div class="position-relative d-inline-block mb-3">
+              <img
+                [src]="(profile?.img || '') | imagenPipe:'profiles'"
+                onerror="this.src='./assets/images/no-image.jpg'"
+                alt="Avatar"
+                class="kd-profile-avatar" />
+            </div>
+
+            <!-- Nombre, Email y Documento -->
+            <h2 class="h5 fw-bold mb-1" style="color: var(--kd-text-primary);">
+              {{ user?.username }}
+            </h2>
+            <p class="small text-secondary mb-1">{{ user?.email }}</p>
+            @if (user?.numdoc) {
+              <p class="small text-secondary kd-tabular mb-3">{{ user?.numdoc }}</p>
+            }
+
+            <!-- Badge de Rol -->
+            <div class="mb-4">
+              @if (user?.role === 'SUPERADMIN_ROLE') {
+                <span class="kd-badge kd-badge-neutral">SuperAdmin</span>
+              } @else if (user?.role === 'ADMIN_ROLE') {
+                <span class="kd-badge kd-badge-warning">Admin</span>
+              } @else {
+                <span class="kd-badge kd-badge-success">Cliente / Propietario</span>
+              }
+            </div>
+
+            <!-- Resumen Financiero Rápido (si tiene perfil) -->
+            @if (hasProfile && profile) {
+              <div class="p-3 rounded-4 text-start mb-3" style="background: var(--kd-bg-subtle);">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="small text-secondary">Estatus Financiero</span>
+                  @if (profile.statusFinanciero === 'AL_DIA') {
+                    <span class="kd-badge kd-badge-success py-0 px-2">Al día</span>
+                  } @else if (profile.statusFinanciero === 'MOROSO') {
+                    <span class="kd-badge kd-badge-danger py-0 px-2">Moroso</span>
+                  } @else {
+                    <span class="kd-badge kd-badge-warning py-0 px-2">
+                      {{ profile.statusFinanciero === 'EN_REVISION' }}
+                    </span>
+                  }
+                </div>
+
+                <div class="pt-2 border-top" style="border-color: var(--kd-border) !important;">
+                  <div class="small text-secondary">Deuda Total Acumulada</div>
+                  <div class="h5 fw-bold mb-0 kd-tabular" style="color: var(--kd-text-primary);">
+                    {{ (profile.deudaTotalAcumulada || 0) | currency:'Bs. ':'symbol':'1.2-2' }}
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Acción Modificar Rol -->
+          @if (user?.uid) {
+            <div class="pt-3 border-top" style="border-color: var(--kd-border) !important;">
+              <a
+                [routerLink]="['/dashboard/rolesconf']"
+                class="btn btn-light border w-100 rounded-3 small fw-medium text-decoration-none"
+                style="border-color: var(--kd-border) !important; color: var(--kd-accent);">
+                <i class="fas fa-user-tag me-2"></i>Modificar Rol
+              </a>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- ==========================================
+           3. COLUMNA DERECHA: DETALLES, INMUEBLES E HISTORIAL
+           ========================================== -->
+      <div class="col-12 col-lg-8">
+
+        <!-- Caso: Usuario sin perfil creado -->
+        @if (!hasProfile || !profile) {
+          <div class="kd-card text-center py-5">
+            <div class="kd-empty-icon mx-auto mb-3">
+              <i class="fas fa-id-card"></i>
+            </div>
+            <h3 class="h5 fw-bold mb-1">Usuario sin Perfil</h3>
+            <p class="small text-secondary mb-4">
+              Este usuario aún no ha completado sus datos personales ni ha asociado inmuebles.
+            </p>
+            @if (user?.uid) {
+              <a
+                [routerLink]="['/dashboard/profile/edit', user.uid]"
+                class="kd-btn-primary rounded-pill px-4 py-2 small text-decoration-none">
+                Complete su perfil
+              </a>
+            }
+          </div>
+        } @else {
+
+          <!-- Segmented Control (Detalles / Historial Facturas) -->
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div class="kd-segmented-control">
+              <button
+                type="button"
+                class="kd-segment-btn"
+                [class.active]="option_selectedd === 1"
+                (click)="optionSelected(1)">
+                <i class="fas fa-address-card me-1"></i> Detalles e Inmuebles
+              </button>
+              <button
+                type="button"
+                class="kd-segment-btn"
+                [class.active]="option_selectedd === 2"
+                (click)="optionSelected(2)">
+                <i class="fas fa-file-invoice-dollar me-1"></i> Historial Facturas
+              </button>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               TAB 1: DETALLES PERSONALES Y PROPIEDADES
+               ========================================== -->
+          @if (option_selectedd === 1) {
+
+            <!-- Datos Personales -->
+            <div class="kd-card mb-4">
+              <h3 class="h6 fw-semibold mb-3">Información Personal</h3>
+              <div class="row g-3">
+                <div class="col-12 col-sm-6">
+                  <div class="kd-info-box">
+                    <span class="small text-secondary d-block">Nombre</span>
+                    <span class="fw-semibold">{{ profile.first_name || '—' }}</span>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <div class="kd-info-box">
+                    <span class="small text-secondary d-block">Apellido</span>
+                    <span class="fw-semibold">{{ profile.last_name || '—' }}</span>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <div class="kd-info-box">
+                    <span class="small text-secondary d-block">Teléfono Móvil</span>
+                    <span class="fw-semibold kd-tabular">{{ profile.telmovil || '—' }}</span>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <div class="kd-info-box">
+                    <span class="small text-secondary d-block">Oficina | Casa</span>
+                    <span class="fw-semibold kd-tabular">{{ profile.telhome || '—' }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RESIDENCIAS -->
+            <div class="kd-card p-0 overflow-hidden mb-4">
+              <div class="p-3 p-md-4 pb-2 d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="kd-unit-badge kd-unit-res"><i class="fas fa-home"></i></span>
+                  <h3 class="h6 fw-semibold mb-0">Residencia(s)</h3>
+                </div>
+                <span class="kd-badge kd-badge-neutral">{{ residencia?.length || 0 }}</span>
+              </div>
+
+              <div class="table-responsive">
+                <table class="kd-table">
+                  <thead>
+                    <tr>
+                      <th>Edificio</th>
+                      <th>Letra / Nro.</th>
+                      <th>Piso</th>
+                      <th class="text-end">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (res of residencia; track res._id) {
+                      @if (res) {
+                        <tr>
+                          <td class="fw-medium">{{ res.edificio }}</td>
+                          <td class="kd-tabular">{{ res.letra }}</td>
+                          <td class="kd-tabular">{{ res.piso }}</td>
+                          <td class="text-end">
+                            <div class="d-inline-flex gap-1">
+                              <button
+                                type="button"
+                                class="kd-pill-action kd-pill-facturar"
+                                data-bs-toggle="modal"
+                                data-bs-target="#editFactura"
+                                (click)="openEditModal(res, 'residencia')">
+                                <i class="fas fa-file-invoice me-1"></i>Facturar
+                              </button>
+                              <button
+                                type="button"
+                                class="kd-action-btn kd-action-danger"
+                                (click)="eliminarPropiedad(res, 'residencia')"
+                                title="Eliminar Propiedad">
+                                <i class="fas fa-trash-alt"></i>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      }
+                    } @empty {
+                      <tr>
+                        <td colspan="4" class="text-center py-4 small text-secondary">
+                          No tiene residencias registradas.
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- OFICINAS -->
+            <div class="kd-card p-0 overflow-hidden mb-4">
+              <div class="p-3 p-md-4 pb-2 d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="kd-unit-badge kd-unit-ofi"><i class="fas fa-briefcase"></i></span>
+                  <h3 class="h6 fw-semibold mb-0">Oficina(s)</h3>
+                </div>
+                <span class="kd-badge kd-badge-neutral">{{ oficina?.length || 0 }}</span>
+              </div>
+
+              <div class="table-responsive">
+                <table class="kd-table">
+                  <thead>
+                    <tr>
+                      <th>Edificio</th>
+                      <th>Letra / Nro.</th>
+                      <th>Piso</th>
+                      <th class="text-end">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (ofi of oficina; track ofi._id) {
+                      @if (ofi) {
+                        <tr>
+                          <td class="fw-medium">{{ ofi.edificio }}</td>
+                          <td class="kd-tabular">{{ ofi.letra }}</td>
+                          <td class="kd-tabular">{{ ofi.piso }}</td>
+                          <td class="text-end">
+                            <div class="d-inline-flex gap-1">
+                              <button
+                                type="button"
+                                class="kd-pill-action kd-pill-facturar"
+                                data-bs-toggle="modal"
+                                data-bs-target="#editFactura"
+                                (click)="openEditModal(ofi, 'oficina')">
+                                <i class="fas fa-file-invoice me-1"></i>Facturar
+                              </button>
+                              <button
+                                type="button"
+                                class="kd-action-btn kd-action-danger"
+                                (click)="eliminarPropiedad(ofi, 'oficina')"
+                                title="Eliminar Propiedad">
+                                <i class="fas fa-trash-alt"></i>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      }
+                    } @empty {
+                      <tr>
+                        <td colspan="4" class="text-center py-4 small text-secondary">
+                          No tiene oficinas registradas.
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- LOCALES -->
+            <div class="kd-card p-0 overflow-hidden">
+              <div class="p-3 p-md-4 pb-2 d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="kd-unit-badge kd-unit-loc"><i class="fas fa-store"></i></span>
+                  <h3 class="h6 fw-semibold mb-0">Local(es)</h3>
+                </div>
+                <span class="kd-badge kd-badge-neutral">{{ local?.length || 0 }}</span>
+              </div>
+
+              <div class="table-responsive">
+                <table class="kd-table">
+                  <thead>
+                    <tr>
+                      <th>Edificio</th>
+                      <th>Letra / Nro.</th>
+                      <th>Piso</th>
+                      <th class="text-end">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (loc of local; track loc._id) {
+                      @if (loc) {
+                        <tr>
+                          <td class="fw-medium">{{ loc.edificio }}</td>
+                          <td class="kd-tabular">{{ loc.letra }}</td>
+                          <td class="kd-tabular">{{ loc.piso }}</td>
+                          <td class="text-end">
+                            <div class="d-inline-flex gap-1">
+                              <button
+                                type="button"
+                                class="kd-pill-action kd-pill-facturar"
+                                data-bs-toggle="modal"
+                                data-bs-target="#editFactura"
+                                (click)="openEditModal(loc, 'local')">
+                                <i class="fas fa-file-invoice me-1"></i>Facturar
+                              </button>
+                              <button
+                                type="button"
+                                class="kd-action-btn kd-action-danger"
+                                (click)="eliminarPropiedad(loc, 'local')"
+                                title="Eliminar Propiedad">
+                                <i class="fas fa-trash-alt"></i>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      }
+                    } @empty {
+                      <tr>
+                        <td colspan="4" class="text-center py-4 small text-secondary">
+                          No tiene locales comerciales registrados.
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          }
+
+          <!-- ==========================================
+               TAB 2: HISTORIAL DE FACTURAS DEL USUARIO
+               ========================================== -->
+          @if (option_selectedd === 2) {
+            <div class="kd-card p-0 overflow-hidden">
+              <div class="p-3 p-md-4 pb-2">
+                <h3 class="h6 fw-semibold mb-0">Historial de Facturas</h3>
+                <p class="small text-secondary mb-0">Recibos emitidos a nombre de este propietario</p>
+              </div>
+
+              <div class="table-responsive">
+                <table class="kd-table">
+                  <thead>
+                    <tr>
+                      <th>Nro. Factura</th>
+                      <th>Período</th>
+                      <th>Retención</th>
+                      <th class="text-end">Monto Ret.</th>
+                      <th class="text-end">Monto Pagar</th>
+                      <th>Estado</th>
+                      <th class="text-end">Detalle</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (factura of facturas | paginate: { itemsPerPage: count, currentPage: p }; track factura._id) {
+                      <tr>
+                        <td>
+                          <div class="fw-semibold kd-tabular">#{{ factura.nroFactura }}</div>
+                          <div class="text-secondary" style="font-size: 0.72rem;">
+                            {{ factura.createdAt | date:'MMM d, y' }}
+                          </div>
+                        </td>
+                        <td>
+                          <span class="fw-medium">{{ factura.mes }}</span>
+                          <span class="text-secondary kd-tabular ms-1">{{ factura.anio }}</span>
+                        </td>
+                        <td>
+                          <span class="small">{{ factura.aplicaRetencion ? 'Sí' : 'No' }}</span>
+                        </td>
+                        <td class="text-end small text-secondary kd-tabular">
+                          {{ factura.montoRetencion | currency:'Bs. ':'symbol':'1.2-2' }}
+                        </td>
+                        <td class="text-end fw-bold kd-tabular">
+                          {{ factura.totalPagar | currency:'Bs. ':'symbol':'1.2-2' }}
+                        </td>
+                        <td>
+                          @if (factura.estado === 'PAGADO') {
+                            <span class="kd-badge kd-badge-success">Pagado</span>
+                          } @else if (factura.estado === 'PENDIENTE') {
+                            <span class="kd-badge kd-badge-warning">Pendiente</span>
+                          } @else {
+                            <span class="kd-badge kd-badge-danger">{{ factura.estado || 'ANULADO' }}</span>
+                          }
+                        </td>
+                        <td class="text-end">
+                          <button
+                            type="button"
+                            class="kd-action-btn"
+                            data-bs-toggle="modal"
+                            data-bs-target="#viewFactura"
+                            (click)="openViewModalFactura(factura)"
+                            title="Ver factura">
+                            <i class="fas fa-eye"></i>
+                          </button>
+                        </td>
+                      </tr>
+                    } @empty {
+                      <tr>
+                        <td colspan="7" class="text-center py-5 small text-secondary">
+                          Este usuario aún no tiene facturas emitidas.
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+
+              @if ((facturas?.length ?? 0) > count) {
+                <div class="p-3 border-top d-flex justify-content-end" style="border-color: var(--kd-border) !important;">
+                  <pagination-controls
+                    (pageChange)="p = $event"
+                    previousLabel="Anterior"
+                    nextLabel="Siguiente">
+                  </pagination-controls>
+                </div>
+              }
+            </div>
+          }
+
+        }
+
+      </div>
+
+    </div>
+  }
+
+  <!-- ==========================================
+       MODALES DE LA SECCIÓN (Intactos)
+       ========================================== -->
+  <app-modal-info-factura [paymentSeleccionado]="paymentSeleccionado"
     (closeModal)="onCloseModal()"></app-modal-info-factura>
 <app-modal-factura-detalle [facturaSeleccionado]="facturaSeleccionado"
     (closeModal)="onCloseModalFactura()"></app-modal-factura-detalle>
+
+</div>
+

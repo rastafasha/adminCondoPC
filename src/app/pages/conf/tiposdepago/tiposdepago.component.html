@@ -1,279 +1,334 @@
-<div class="container">
-    <app-backButtn [displaycomponent]="displaycomponent" [title]="title"></app-backButtn>
-    <div class="clear"></div>
-    <button class="btn btn-outline-primary btn-sm rounded-circle shadow-sm" 
-            (click)="instruccionesModal.open()" 
-            title="Ayuda de la sección">
-        <i class="fas fa-question"></i>
-    </button>
-    <app-loading *ngIf="isLoading"></app-loading>
-    <div class="row">
+<div class="kd-tipos-pago-section">
 
-        <div class="card" *ngIf="!isLoading">
-            <div class="card-body">
-                <div class="tab-pane" id="address" role="tabpanel" aria-labelledby="address-tab">
+  <!-- ==========================================
+       1. CABECERA DE SECCIÓN
+       ========================================== -->
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div class="d-flex flex-column gap-2">
+      <app-backButtn></app-backButtn>
 
-                    <div class="row">
-                        <div class="col-xs-12 col-sm-5" *ngIf="!tipoSeleccionado ">
-                            <!-- Edit header -->
-                            <div *ngIf="isEditMode" class="alert alert-warning mb-3">
-                                <strong>Editando: </strong>{{editingPayment?.tipo}}
-                                <button type="button" class="btn btn-sm btn-secondary float-end"
-                                    (click)="cancelEdit()">Cancelar</button>
-                            </div>
-                            <form class="rbt-profile-row rbt-default-form row row--15">
-                                <div class="form-group col-xs-12" *ngIf="!isEditMode">
-                                    <label for="exampleInputEmail0">Tipo de Pago<span class="required">*</span></label>
-                                    <select name="tipo" id="input" class="form-control" [(ngModel)]="tipo"
-                                        (change)="selectedTypeEdit(tipo)">
-                                        <option value="seleccione">Seleccione</option>
-                                        <option value="TRANSFERENCIA">Transferencia </option>
-                                        <option value="PAGO_MOVIL">Pago Móvil</option>
-                                        <option value="ZELLE">Zelle</option>
-                                    </select>
-
-                                </div>
-                                <div class="clear"></div>
-
-                                <!-- Transferencia Dólares -->
-                                <div *ngIf="pagoSeleccionado == 'TRANSFERENCIA' || isEditMode && editingPayment?.tipo == 'TRANSFERENCIA'"
-                                    class="card p-3">
-                                    <div class="card-body">
-                                        <h4>Transferencia</h4>
-                                        <div class="row">
-                                            <div class="form-group col-xs-12 col-sm-6">
-                                                <label for="exampleInputEmail1">Tipo de Cuenta<span
-                                                        class="required">*</span></label>
-                                                <select name="bankAccountType" id="input" class="form-control"
-                                                    [(ngModel)]="bankAccountType">
-                                                    <option value="">Seleccione</option>
-                                                    <option value="ahorro">Ahorro</option>
-                                                    <option value="corriente">Corriente</option>
-                                                </select>
-
-                                            </div>
-                                            <div class="form-group col-xs-12 col-sm-6">
-                                                <label for="exampleInputEmail1">Ci/iD ó RIF</label>
-                                                <input [(ngModel)]="ciorif" name="ciorif" type="text"
-                                                    class="form-control">
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="form-group col-xs-12">
-                                                <label for="exampleInputEmail1">Num. de Cuenta</label>
-                                                <input [(ngModel)]="bankAccount" name="bankAccount" type="text"
-                                                    class="form-control">
-                                            </div>
-                                            <div class="form-group col-xs-12">
-                                                <label for="exampleInputEmail1">Nombre del Banco</label>
-                                                <input [(ngModel)]="bankName" name="bankName" type="text"
-                                                    class="form-control">
-                                            </div>
-                                        </div>
-                                        <!-- <input type="hidden" [(ngModel)]="id"> -->
-                                        <button (click)="save()" class="btn btn-primary">{{ isEditMode ? 'Actualizar' :
-                                            'Guardar' }}</button>
-                                    </div>
-                                </div>
-                                <!-- Transferencia Dólares -->
-                              
-                                <!-- pagomovil -->
-                                <div *ngIf="(pagoSeleccionado == 'PAGO_MOVIL' || (isEditMode && editingPayment?.tipo == 'PAGO_MOVIL'))"
-                                    class="card p-3">
-                                    <div class="card-body">
-                                        <h4>Pago Móvil</h4>
-                                        <div class="row">
-                                            
-                                            <div class="form-group col-xs-12 col-sm-6">
-                                                <label for="exampleInputEmail1">Ci o RIF</label>
-                                                <input [(ngModel)]="ciorif" name="ciorif" type="text"
-                                                    class="form-control">
-                                            </div>
-                                            <div class="form-group col-xs-12 col-sm-6">
-                                                <label for="exampleInputEmail1">Télefono</label>
-                                                <input [(ngModel)]="phone" name="phone" type="text"
-                                                    class="form-control">
-                                            </div>
-                                            <div class="form-group col-xs-12 ">
-                                                <label for="exampleInputEmail1">Nombre del Banco</label>
-                                                <input [(ngModel)]="bankName" name="bankName" type="text"
-                                                    class="form-control">
-                                            </div>
-                                        </div>
-                                        <button (click)="save()" class="btn btn-primary">{{ isEditMode ? 'Actualizar' :
-                                            'Guardar' }}</button>
-                                    </div>
-                                </div>
-                                <!-- pagomovil  -->
-                                <!-- zelle -->
-                                <div *ngIf="(pagoSeleccionado == 'ZELLE' || (isEditMode && editingPayment?.tipo == 'ZELLE'))"
-                                    class="card p-3">
-                                    <div class="card-body">
-                                        <h4>Zelle</h4>
-                                        <div class="row">
-                                            <div class="form-group col-xs-12 col-sm-6">
-                                                <label for="exampleInputEmail1">Nombre de Usuario</label>
-                                                <input [(ngModel)]="username" name="username" type="text"
-                                                    class="form-control">
-                                            </div>
-                                            <div class="form-group col-xs-12 col-sm-6">
-                                                <label for="exampleInputEmail1">Ci/iD ó RIF</label>
-                                                <input [(ngModel)]="ciorif" name="ciorif" type="text"
-                                                    class="form-control">
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="form-group col-xs-12 ">
-                                                <label for="exampleInputEmail1">Nombre del Banco</label>
-                                                <input [(ngModel)]="bankName" name="bankName" type="text"
-                                                    class="form-control">
-                                            </div>
-                                            
-                                            <div class="form-group col-xs-12 ">
-                                                <label for="exampleInputEmail1">email</label>
-                                                <input [(ngModel)]="email" name="email" type="text"
-                                                    class="form-control">
-                                            </div>
-                                            
-                                        </div>
-                                        <button (click)="save()" class="btn btn-primary">{{ isEditMode ? 'Actualizar' :
-                                            'Guardar' }}</button>
-                                    </div>
-                                </div>
-                                <!-- zelle  -->
-                            </form>
-                        </div>
-                        <!-- lista de tipos de pago -->
-                        <div class="col-xs-12 col-sm-7" *ngIf="!tipoSeleccionado && !isEditMode">
-                            <div class="card">
-                                <div class="card-body">
-                                    <table class="rbt-table table table-responsive">
-                                        <thead>
-                                            <tr>
-                                                <th>Tipo</th>
-                                                <th>Nombre</th>
-                                                <th>Status</th>
-                                                <th>Activar</th>
-                                                <th>Opciones</th>
-                                            </tr>
-                                        </thead>
-
-                                        <tbody>
-                                            <ng-container *ngFor="let tipodepago of tiposdepagos">
-                                                <tr>
-                                                    <td>{{tipodepago.tipo}}</td>
-                                                    <td>
-                                                        <span
-                                                            *ngIf="tipodepago.tipo !== 'cheque'">{{tipodepago.bankName}}</span>
-                                                        <span
-                                                            *ngIf="tipodepago.tipo === 'cheque'">{{tipodepago.username}}</span>
-                                                    </td>
-                                                    <td>
-                                                        <span class="badge bg-success"
-                                                            *ngIf="tipodepago.status === 'ACTIVE'">Activo</span>
-                                                        <span class="badge bg-danger"
-                                                            *ngIf="tipodepago.status === 'INACTIVE'">Inactivo</span>
-                                                    </td>
-                                                    <td>
-                                                        <select class="form-control form-select-solid fw-bolder"
-                                                            name="status" [(ngModel)]="tipodepago.status"
-                                                            (change)="cambiarStatus(tipodepago)" placeholder="status">
-                                                            <option value="">Seleccione</option>
-                                                            <option value="ACTIVE">Activo</option>
-                                                            <option value="INACTIVE">Inactivo</option>
-                                                        </select>
-                                                    </td>
-                                                    <td>
-                                                        <a class="btn btn-outline-warning btn-sm me-1" href="#"
-                                                            onclick="return false;" (click)="editPayment(tipodepago)"
-                                                            title="Editar"><i class="fas fa-edit pl--0"></i></a>
-                                                        <a class="btn btn-outline-primary btn-sm me-1" href="#"
-                                                            onclick="return false;" (click)="selectedType(tipodepago)"
-                                                            title="Ver"><i class="fas fa-eye pl--0"></i></a>
-                                                        <a class="btn btn-outline-danger btn-sm" href="#"
-                                                            onclick="return false;" (click)="deleteTipoPago(tipodepago)"
-                                                            title="delete"><i class="fas fa-trash pl--0"></i></a>
-                                                    </td>
-                                                </tr>
-                                            </ng-container>
-
-                                        </tbody>
-                                    </table>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- mostrar info tipo pago -->
-                    <div class="row" *ngIf="tipoSeleccionado">
-                        <div class="card">
-                            <div class="card-body">
-
-                                <div class="row ">
-                                    <div class="col-xs-12 col-sm-6 col-md-6 ">
-                                        <div class="rbt-form-group">
-                                            <b>
-                                                Tipo de Pago</b><br>
-                                            {{tipoSeleccionado.tipo}}
-                                        </div>
-                                    </div>
-                                    <br>
-                                    <div class="col-xs-12 col-sm-6 col-md-6 " *ngIf="tipoSeleccionado.email">
-                                        <div class="rbt-form-group">
-                                            <b>
-                                                Email</b><br>
-                                            {{tipoSeleccionado.email}}
-                                        </div>
-                                    </div>
-                                    <div class="col-xs-12 col-sm-6 col-md-6 " *ngIf="tipoSeleccionado.ciorif">
-                                        <div class="rbt-form-group">
-                                            <b>
-                                                ci orif</b><br>
-                                            {{tipoSeleccionado.ciorif}}
-                                        </div>
-                                    </div>
-                                    <br>
-                                    <div class="col-xs-12 col-sm-6 col-md-6 " *ngIf="tipoSeleccionado.phone">
-                                        <div class="rbt-form-group">
-                                            <b> Teléfono</b><br>
-                                            {{tipoSeleccionado.phone}}
-                                        </div>
-                                    </div>
-                                    <div class="col-xs-12 col-sm-6 col-md-6 " *ngIf="tipoSeleccionado.bankName">
-                                        <div class="rbt-form-group">
-                                            <b> Nombre del Banco</b><br>
-                                            {{tipoSeleccionado.bankName}}
-                                        </div>
-                                    </div>
-                                    <br>
-                                    <div class="col-xs-12 col-sm-6 col-md-6 " *ngIf="tipoSeleccionado.bankAccount">
-                                        <div class="rbt-form-group">
-                                            <b> Cuenta Bancaria</b><br>
-                                            {{tipoSeleccionado.bankAccount}}
-                                        </div>
-                                    </div>
-                                    <div class="col-xs-12 col-sm-6 col-md-6 " *ngIf="tipoSeleccionado.username">
-                                        <div class="rbt-form-group">
-                                            <b> A nombre de</b><br>
-                                            {{tipoSeleccionado.username}}
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-                    <div *ngIf="tipoSeleccionado">
-                        <button class="btn btn-primary btn-sm" (click)="tipoSeleccionado = null">Regresar</button>
-                    </div>
-                    <!-- Start Profile Row  -->
-
-                    <!-- End Profile Row  -->
-                </div>
-            </div>
-        </div>
+      <div>
+        <h2 class="h4 fw-bold mb-0" style="letter-spacing: -0.02em;">Tipos de Pago</h2>
+        <p class="small text-secondary mb-0">Configura las cuentas receptoras de Transferencia, Pago Móvil y Zelle</p>
+      </div>
     </div>
+  </div>
+
+  <!-- ==========================================
+       2. ESTRUCTURA 2 COLUMNAS (FORMULARIO + LISTA)
+       ========================================== -->
+  <div class="row g-3 g-md-4 align-items-start">
+
+    <!-- COLUMNA IZQUIERDA: FORMULARIO CON PÍLDORAS DE CANAL -->
+    <div class="col-12 col-lg-5">
+      <div class="kd-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3 class="h6 fw-bold mb-0">
+            {{ isEditMode ? 'Editando Método' : 'Agregar Tipo de Pago' }}
+          </h3>
+          @if (isEditMode) {
+            <button
+              type="button"
+              (click)="cancelEdit()"
+              class="btn btn-sm btn-light border rounded-pill px-3 py-1 small text-secondary"
+              style="border-color: var(--kd-border) !important;">
+              Cancelar
+            </button>
+          }
+        </div>
+
+        @if (isEditMode && editingPayment) {
+          <div class="p-2 px-3 rounded-3 mb-3 small d-flex align-items-center gap-2" style="background: var(--kd-accent-soft); color: var(--kd-accent);">
+            <i class="fas fa-pen"></i>
+            <span><strong>Editando:</strong> {{ editingPayment.tipo }}</span>
+          </div>
+        }
+
+        <!-- Selector Visual de Canal (Píldoras estilo iOS / Zlip) -->
+        <div class="mb-4">
+          <label class="form-label small fw-semibold text-secondary mb-2">
+            Tipo de Pago / Canal <span class="text-danger">*</span>
+          </label>
+
+          <div class="kd-channels-grid">
+            @for (canal of canalesPago; track canal.value) {
+              <div
+                role="button"
+                tabindex="0"
+                class="kd-channel-pill"
+                [class.active]="tipo === canal.value"
+                (click)="seleccionarCanal(canal.value)"
+                (keydown.enter)="seleccionarCanal(canal.value)">
+                <div class="kd-pill-icon">
+                  <i [class]="canal.icon"></i>
+                </div>
+                <div class="kd-pill-text">
+                  <div class="kd-pill-title fw-semibold">{{ canal.label }}</div>
+                  <div class="kd-pill-sub">{{ canal.sublabel }}</div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Guía cuando aún no elige canal -->
+        @if (!tipo) {
+          <div class="p-4 rounded-4 text-center small text-secondary" style="background: var(--kd-bg-subtle);">
+            <i class="fas fa-hand-pointer fa-lg mb-2 d-block opacity-50"></i>
+            Selecciona un canal de pago arriba para completar sus datos.
+          </div>
+        }
+
+        <!-- ==========================================
+             CAMPOS DINÁMICOS SEGÚN EL CANAL ELEGIDO
+             ========================================== -->
+        @if (tipo) {
+          <div class="pt-3 border-top" style="border-color: var(--kd-border) !important;">
+
+            <!-- 1. TRANSFERENCIA -->
+            @if (tipo === 'Transferencia') {
+              <h4 class="small fw-bold text-uppercase text-secondary mb-3" style="letter-spacing: 0.04em;">
+                Transferencia Bancaria
+              </h4>
+
+              <div class="mb-3">
+                <label class="form-label small fw-medium text-secondary">Tipo de Cuenta <span class="text-danger">*</span></label>
+                <select [(ngModel)]="bankAccountType" name="bankAccountType" class="kd-input form-select border-0">
+                  <option value="">Seleccione</option>
+                  <option value="Ahorro">Ahorro</option>
+                  <option value="Corriente">Corriente</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label small fw-medium text-secondary">CI / ID ó RIF</label>
+                <input type="text" [(ngModel)]="ciorif" name="ciorif" class="kd-input kd-tabular" placeholder="J-123456789" />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label small fw-medium text-secondary">Num. de Cuenta</label>
+                <input type="text" [(ngModel)]="bankAccount" name="bankAccount" class="kd-input kd-tabular" placeholder="0134-0000-00-0000000000" />
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label small fw-medium text-secondary">Nombre del Banco</label>
+                <input type="text" [(ngModel)]="bankName" name="bankName" class="kd-input" placeholder="Ej. Banesco, Mercantil..." />
+              </div>
+            }
+
+            <!-- 2. PAGO MÓVIL -->
+            @if (tipo === 'Pago Móvil') {
+              <h4 class="small fw-bold text-uppercase text-secondary mb-3" style="letter-spacing: 0.04em;">
+                Pago Móvil
+              </h4>
+
+              <div class="mb-3">
+                <label class="form-label small fw-medium text-secondary">CI o RIF</label>
+                <input type="text" [(ngModel)]="ciorif" name="ciorif" class="kd-input kd-tabular" placeholder="J-123456789" />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label small fw-medium text-secondary">Teléfono</label>
+                <input type="text" [(ngModel)]="phone" name="phone" class="kd-input kd-tabular" placeholder="0414-0000000" />
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label small fw-medium text-secondary">Nombre del Banco</label>
+                <input type="text" [(ngModel)]="bankName" name="bankName" class="kd-input" placeholder="Ej. Banco de Venezuela, Banesco..." />
+              </div>
+            }
+
+            <!-- 3. ZELLE -->
+            @if (tipo === 'Zelle') {
+              <h4 class="small fw-bold text-uppercase text-secondary mb-3" style="letter-spacing: 0.04em;">
+                Zelle (USD)
+              </h4>
+
+              <div class="mb-3">
+                <label class="form-label small fw-medium text-secondary">Nombre de Usuario</label>
+                <input type="text" [(ngModel)]="username" name="username" class="kd-input" placeholder="Titular de la cuenta Zelle" />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label small fw-medium text-secondary">CI / ID ó RIF</label>
+                <input type="text" [(ngModel)]="ciorif" name="ciorif" class="kd-input kd-tabular" placeholder="J-123456789" />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label small fw-medium text-secondary">Nombre del Banco</label>
+                <input type="text" [(ngModel)]="bankName" name="bankName" class="kd-input" placeholder="Bank of America, Wells Fargo..." />
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label small fw-medium text-secondary">Email</label>
+                <input type="email" [(ngModel)]="email" name="email" class="kd-input" placeholder="pagos@condominio.com" />
+              </div>
+            }
+
+            <button type="button" (click)="save()" class="kd-btn-primary w-100 fw-semibold">
+              {{ isEditMode ? 'Actualizar' : 'Guardar' }}
+            </button>
+
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- COLUMNA DERECHA: MÉTODOS CONFIGURADOS + VISTA DETALLE -->
+    <div class="col-12 col-lg-7">
+      <div class="kd-card p-3 p-md-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h3 class="h6 fw-bold mb-0">Métodos Configurados</h3>
+            <p class="small text-secondary mb-0">Cuentas activas visibles para los propietarios al reportar pago</p>
+          </div>
+          <span class="kd-badge kd-badge-neutral kd-tabular">
+            {{ tiposdepagos?.length || 0 }} registrados
+          </span>
+        </div>
+
+        <!-- TARJETA DE DETALLE RÁPIDO (Al pulsar el ojo) -->
+        @if (tipoSeleccionado) {
+          <div class="p-3 p-md-4 rounded-4 mb-4" style="background: var(--kd-bg-subtle); border: 1px solid var(--kd-border);">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: var(--kd-border) !important;">
+              <div class="d-flex align-items-center gap-2">
+                <span class="kd-pill-icon" style="background: var(--kd-accent-soft); color: var(--kd-accent);">
+                  <i class="fas fa-credit-card"></i>
+                </span>
+                <h4 class="h6 fw-bold mb-0">{{ tipoSeleccionado.tipo }}</h4>
+              </div>
+              <button
+                type="button"
+                (click)="tipoSeleccionado = null"
+                class="btn btn-sm btn-light border rounded-pill px-3 py-1 small">
+                Regresar
+              </button>
+            </div>
+
+            <div class="row g-3 small">
+              @if (tipoSeleccionado.bankName) {
+                <div class="col-12 col-sm-6">
+                  <span class="text-secondary d-block">Nombre del Banco</span>
+                  <span class="fw-semibold">{{ tipoSeleccionado.bankName }}</span>
+                </div>
+              }
+              @if (tipoSeleccionado.bankAccount) {
+                <div class="col-12 col-sm-6">
+                  <span class="text-secondary d-block">Cuenta Bancaria</span>
+                  <span class="fw-semibold kd-tabular">{{ tipoSeleccionado.bankAccount }}</span>
+                </div>
+              }
+              @if (tipoSeleccionado.username) {
+                <div class="col-12 col-sm-6">
+                  <span class="text-secondary d-block">A nombre de</span>
+                  <span class="fw-semibold">{{ tipoSeleccionado.username }}</span>
+                </div>
+              }
+              @if (tipoSeleccionado.ciorif) {
+                <div class="col-12 col-sm-6">
+                  <span class="text-secondary d-block">CI o RIF</span>
+                  <span class="fw-semibold kd-tabular">{{ tipoSeleccionado.ciorif }}</span>
+                </div>
+              }
+              @if (tipoSeleccionado.phone) {
+                <div class="col-12 col-sm-6">
+                  <span class="text-secondary d-block">Teléfono</span>
+                  <span class="fw-semibold kd-tabular">{{ tipoSeleccionado.phone }}</span>
+                </div>
+              }
+              @if (tipoSeleccionado.email) {
+                <div class="col-12 col-sm-6">
+                  <span class="text-secondary d-block">Email</span>
+                  <span class="fw-semibold">{{ tipoSeleccionado.email }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- TABLA DE MÉTODOS REGISTRADOS -->
+        <div class="table-responsive">
+          <table class="kd-table">
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Nombre / Banco</th>
+                <th>Status</th>
+                <th>Activar</th>
+                <th class="text-end">Opciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (tipodepago of tiposdepagos; track tipodepago._id) {
+                <tr>
+                  <td>
+                    <span class="fw-semibold">{{ tipodepago.tipo }}</span>
+                  </td>
+                  <td>
+                    <div class="small fw-medium">{{ tipodepago.bankName || tipodepago.username || tipodepago.email }}</div>
+                    @if (tipodepago.phone || tipodepago.bankAccount) {
+                      <div class="text-secondary kd-tabular" style="font-size: 0.72rem;">
+                        {{ tipodepago.phone || tipodepago.bankAccount }}
+                      </div>
+                    }
+                  </td>
+                  <td>
+                    @if (tipodepago.status === 'Activo') {
+                      <span class="kd-badge kd-badge-success">Activo</span>
+                    } @else {
+                      <span class="kd-badge kd-badge-neutral">Inactivo</span>
+                    }
+                  </td>
+                  <td>
+                    <select
+                      [(ngModel)]="tipodepago.status"
+                      (change)="cambiarStatus(tipodepago)"
+                      class="kd-status-select-sm">
+                      <option value="Activo">Activo</option>
+                      <option value="Inactivo">Inactivo</option>
+                    </select>
+                  </td>
+                  <td class="text-end">
+                    <div class="d-inline-flex gap-1">
+                      <button
+                        type="button"
+                        (click)="selectedType(tipodepago)"
+                        class="kd-action-btn"
+                        title="Ver detalle">
+                        <i class="fas fa-eye"></i>
+                      </button>
+                      <button
+                        type="button"
+                        (click)="editPayment(tipodepago)"
+                        class="kd-action-btn"
+                        title="Editar">
+                        <i class="fas fa-pen"></i>
+                      </button>
+                      <button
+                        type="button"
+                        (click)="deleteTipoPago(tipodepago)"
+                        class="kd-action-btn kd-action-danger"
+                        title="Eliminar">
+                        <i class="fas fa-trash-alt"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5" class="text-center py-5 text-secondary">
+                    <i class="fas fa-wallet fa-2x mb-2 d-block opacity-50"></i>
+                    No hay métodos de pago configurados todavía.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
 </div>
-
-
-<app-modalinfo-tipos-pago [info]="info" sectionId="paymentmethod" #instruccionesModal></app-modalinfo-tipos-pago>

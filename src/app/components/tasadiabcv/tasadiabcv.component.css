@@ -1,8 +1,26 @@
-.preciodia{
-    display: flex;
-    flex-direction: row;
-    gap: 13px;
-    padding: 10px;
-    width: 260px;
-    background-color: #f9fafa;
+.kd-bcv-widget {
+  width: 100%;
+}
+
+.kd-bcv-amount {
+  color: var(--kd-text-primary);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.kd-bcv-link {
+  color: var(--kd-accent);
+  transition: var(--kd-transition);
+}
+
+.kd-bcv-link:hover {
+  color: var(--kd-accent-hover);
+  transform: translateX(2px);
+}
+
+.kd-bcv-alert {
+  background-color: var(--kd-warning-soft);
+  border: 1px solid rgba(255, 149, 0, 0.25);
 }

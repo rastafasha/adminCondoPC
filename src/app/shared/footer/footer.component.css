@@ -1,0 +1,13 @@
+.kd-footer {
+  background-color: var(--kd-bg-canvas);
+  border-top: 1px solid var(--kd-border);
+  width: 100%;
+}
+
+/* En Desktop (>= 992px), se alinea con el contenido principal dejando libre el sidebar fijo */
+@media (min-width: 992px) {
+  .kd-footer {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+  }
+}

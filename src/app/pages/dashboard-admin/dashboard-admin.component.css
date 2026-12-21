@@ -1,55 +1,32 @@
-
-.pagetitle {
-    display: flex;
-    flex-direction: row;
+.kd-dashboard-wrapper {
+  animation: kdFadeIn 0.25s ease-out;
 }
 
-.fichasmall {
-    display: flex;
-    flex-direction: column;
+@keyframes kdFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.inffichasmall {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
+/* Normalización suave para tus hijos dentro de las tarjetas Bento */
+.kd-bcv-slot ::ng-deep .card,
+.kd-quick-links-slot ::ng-deep .card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin-bottom: 0 !important;
+  padding: 0 !important;
 }
 
-
-@media(max-width:768px) {
-    .fichasmall {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-    }
-}
-
-@media(max-width:480px) {
-    .fichasmall {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .profile .profile-card img {
-        max-width: 70px;
-    }
-    .pagetitle {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-    }
-}
-
-.botonpagos{
-    display: none;
-}
-
-.btn-outline-primary.rounded-circle {
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-width: 2px;
-  font-weight: bold;
+.kd-bcv-slot ::ng-deep h1,
+.kd-bcv-slot ::ng-deep h2,
+.kd-bcv-slot ::ng-deep h3,
+.kd-bcv-slot ::ng-deep .tasa-valor {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }

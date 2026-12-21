@@ -1,93 +1,116 @@
-<!-- ============================================================== -->
-<!-- Topbar header - style you can find in pages.scss -->
-<!-- ============================================================== -->
-<header class="topbar">
-    <nav class="navbar top-navbar navbar-expand-md navbar-light">
-        <!-- ============================================================== -->
-        <!-- Logo -->
-        <!-- ============================================================== -->
-        <div class="navbar-header">
-            <a class="navbar-brand " href="/dashboard">
-                <!-- Logo icon --><b>
-                            <!--You can put here icon as well // <i class="wi wi-sunset"></i> //-->
-                            <!-- Dark Logo icon -->
-                            <img src="assets/images/logoBuildPC.jpeg" style="height:50px" alt="homepage" class="dark-logo" />
-                            <!-- Light Logo icon -->
-                            <img src="assets/images/logoBuildPC.jpeg" style="height:50px" alt="homepage" class="light-logo" />
-                        </b>
-                <!--End Logo icon -->
-                <!-- Logo text --><span>
-                         <!-- dark Logo text -->
-                         <img src="assets/svg/logo_letrasAdminColor.svg" style="height:20px" alt="homepage" class="dark-logo logot-text parablanco" />
-                         <!-- Light Logo text -->
-                         <img src="assets/svg/logo_letrasAdminblanco.svg" style="height:20px" class="light-logo logot-text paranegro" alt="homepage" /></span> </a>
-        </div>
-        <!-- ============================================================== -->
-        <!-- End Logo -->
-        <!-- ============================================================== -->
-        <div class="navbar-collapse">
-            <!-- ============================================================== -->
-            <!-- toggle and nav items -->
-            <!-- ============================================================== -->
-            <ul class="navbar-nav mr-auto">
-                <!-- This is  -->
-                <li class="nav-item"> <a class="nav-link  hidden-md-up waves-effect waves-dark nav-toggler" (click)="openMenu()"><i class="ti-menu"></i></a> </li>
-                <li class="nav-item"> <a class="nav-link  hidden-sm-down waves-effect waves-dark sidebartoggler " (click)="openMenu()"><i class="ti-menu"></i></a> </li>
-                <li class="nav-item hidden-sm-down"></li>
-            </ul>
-            <!-- ============================================================== -->
-            <!-- User profile and search -->
-            <!-- ============================================================== -->
-            <ul class="navbar-nav headerright">
-                <!-- ============================================================== -->
-                <!-- Search -->
-                <!-- ============================================================== >
-                <li class="nav-item hidden-xs-down search-box"> <a class="nav-link hidden-sm-down waves-effect waves-dark" href="javascript:void(0)"><i class="ti-search"></i></a>
-                    <form class="app-search">
-                        <input type="text" class="form-control" placeholder="Search & enter"> <a class="srh-btn"><i class="ti-close"></i></a>
-                    </form>
-                </li-->
-                <!-- ============================================================== -->
-                <!-- Profile -->
-                <!-- ============================================================== -->
-                <li class="nav-item">
-                    <div class="btns dayNight">
-                        <i class="fas fa-lightbulb-o" (click)="darkmode('dark')"></i>
-                    </div>
-                </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle waves-effect waves-dark" href="javascript:void(0)" (click)="openModal()" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+<header class="kd-topbar fixed-top px-3 px-md-4">
+  <div class="d-flex align-items-center justify-content-between h-100">
 
-                        <div *ngIf="!profile">
-                            <img src="./assets/images/no-image.jpg" style="width:50px; height:50px" class="rounded-circle">
-                        </div>
-                        <div *ngIf="profile">
-                            <img [src]="(profile.img ?? '') | imagenPipe: 'profiles'" style="width:50px; height:50px" [alt]="user.username | slice:0:10" class="rounded-circle">
-                        </div>
-                    </a>
-                    <div class="dropdown-menu dropdown-menu-right animated fadeInDown">
-                        <ul class="dropdown-user">
-                            <li>
-                                <div class="dw-user-box">
-                                    <!-- <div class="u-img"><img src="{{user.image}}" alt="{{user.username}}"></div> -->
-                                    <div class="u-text">
-                                        <h4>{{user.username | slice:0:10}} </h4>
-                                        <span *ngIf="user.role === 'SUPERADMIN_ROLE'">Super Admin</span>
-                                        <span *ngIf="user.role === 'ADMIN_ROLE'">Admin</span>
-                                        <span *ngIf="user.role === 'USER_ROLE'">Invitado</span>
-                                    </div>
-                                </div>
-                            </li>
-                            <li role="separator" class="divider"></li>
-                            <!-- <li><a href="http://google.com" target="_blank"><i class="ti-world"></i> Ir al Landing </a></li> -->
-                            <li><a (click)="logout()" style="cursor:pointer"><i class="fa fa-power-off"></i> Logout</a></li>
-                        </ul>
-                    </div>
-                </li>
-            </ul>
+    <!-- IZQUIERDA: Botón Hamburguesa (Móvil) + Marca Kondoa -->
+    <div class="d-flex align-items-center gap-3">
+      <button
+        type="button"
+        class="kd-icon-btn d-lg-none"
+        (click)="openMenu()"
+        aria-label="Abrir menú">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <a routerLink="/dashboard" class="d-flex align-items-center gap-2 text-decoration-none">
+        <div class="kd-header-logo">
+          <i class="fas fa-layer-group"></i>
         </div>
-    </nav>
+        <div class="d-flex align-items-baseline gap-2">
+          <span class="fw-bold fs-5" style="color: var(--kd-text-primary); letter-spacing: -0.02em;">Kondoa</span>
+          <span class="kd-badge kd-badge-neutral d-none d-sm-inline-flex py-0 px-2" style="font-size: 0.7rem;">Admin</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- DERECHA: Switch Modo Claro/Oscuro + Menú de Perfil -->
+    <div class="d-flex align-items-center gap-2 gap-md-3">
+
+      <!-- Botón Modo Claro / Oscuro (Compatibilidad con tu clase .dayNight) -->
+      <button
+        type="button"
+        class="kd-icon-btn dayNight"
+        (click)="darkmode('dark')"
+        title="Cambiar tema claro / oscuro">
+        <i class="fas" [ngClass]="isDarkMode ? 'fa-sun text-warning' : 'fa-moon'"></i>
+      </button>
+
+      <!-- Dropdown de Usuario estilo iOS -->
+      @if (user) {
+        <div class="position-relative">
+          <button
+            type="button"
+            class="kd-profile-pill d-flex align-items-center gap-2 border-0"
+            (click)="toggleUserMenu()">
+
+            <!-- Avatar con tu ImagenPipe -->
+            <img
+              [src]="(profile?.img || '') | imagenPipe:'profiles'"
+              onerror="this.src='./assets/images/no-image.jpg'"
+              alt="Avatar"
+              class="kd-header-avatar" />
+
+            <div class="text-start d-none d-md-block lh-sm">
+              <div class="fw-semibold" style="font-size: 0.85rem; color: var(--kd-text-primary);">
+                {{ user.username | slice:0:12 }}
+              </div>
+              <div class="text-secondary" style="font-size: 0.7rem;">
+                @if (user.role === 'SUPERADMIN_ROLE') { Super Admin }
+                @else if (user.role === 'ADMIN_ROLE') { Admin }
+                @else { Invitado }
+              </div>
+            </div>
+
+            <i class="fas fa-chevron-down text-secondary ms-1" style="font-size: 0.7rem;"></i>
+          </button>
+
+          <!-- Menú Desplegable Flotante -->
+          @if (menuOpen) {
+            <div class="kd-dropdown-card shadow-lg">
+              <div class="px-3 py-2 border-bottom" style="border-color: var(--kd-border) !important;">
+                <div class="fw-semibold small text-truncate">{{ user.username }}</div>
+                <div class="text-secondary text-truncate" style="font-size: 0.75rem;">{{ user.email }}</div>
+                <div class="mt-1">
+                  @if (user.role === 'SUPERADMIN_ROLE') {
+                    <span class="kd-badge kd-badge-neutral py-0 px-2" style="font-size: 0.68rem;">Super Admin</span>
+                  } @else if (user.role === 'ADMIN_ROLE') {
+                    <span class="kd-badge kd-badge-success py-0 px-2" style="font-size: 0.68rem;">Admin</span>
+                  } @else {
+                    <span class="kd-badge kd-badge-warning py-0 px-2" style="font-size: 0.68rem;">Invitado</span>
+                  }
+                </div>
+              </div>
+
+              <div class="p-1">
+                <a
+                  routerLink="/dashboard/profile"
+                  (click)="menuOpen = false"
+                  class="kd-dropdown-item">
+                  <i class="fas fa-user-circle"></i>
+                  <span>Mi Perfil</span>
+                </a>
+                <a
+                  routerLink="/dashboard/settings"
+                  (click)="menuOpen = false"
+                  class="kd-dropdown-item">
+                  <i class="fas fa-cog"></i>
+                  <span>Configuración</span>
+                </a>
+
+                <hr class="my-1" style="border-color: var(--kd-border);" />
+
+                <button
+                  type="button"
+                  (click)="logout()"
+                  class="kd-dropdown-item text-danger w-100 border-0 bg-transparent text-start">
+                  <i class="fas fa-sign-out-alt"></i>
+                  <span>Cerrar sesión</span>
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+
+    </div>
+  </div>
 </header>
-<!-- ============================================================== -->
-<!-- End Topbar header -->
-<!-- ============================================================== -->

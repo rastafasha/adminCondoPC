@@ -1,40 +1,16 @@
-<!-- ============================================================== -->
-<!-- Main wrapper - style you can find in pages.scss -->
-<!-- ============================================================== -->
-<div id="main-wrapper">
-    <app-header></app-header>
+<div class="kd-app-shell d-flex flex-column min-vh-100">
+  <!-- Barra Superior Fija -->
+  <app-header></app-header>
+
+  <!-- Cuerpo: Sidebar Lateral + Contenido Dinámico -->
+  <div class="kd-app-body d-flex flex-grow-1">
     <app-menu></app-menu>
-    <!-- ============================================================== -->
-    <!-- Page wrapper  -->
-    <!-- ============================================================== -->
-    <div class="page-wrapper">
-        <!-- ============================================================== -->
-        <!-- Container fluid  -->
-        <!-- ============================================================== -->
-        <div class="container-fluid">
-            <!-- ============================================================== -->
-            <!-- Start Page Content -->
-            <!-- ============================================================== -->
-            <router-outlet></router-outlet>
-            <!--div class="row">
-              <div class="col-12">
-                  <div class="card">
-                      <div class="card-body">
-                          This is some text within a card block.
-                      </div>
-                  </div>
-              </div>
-          </div-->
-            <!-- ============================================================== -->
-            <!-- End PAge Content -->
-            <!-- ============================================================== -->
-            <app-footer></app-footer>
-        </div>
-        <!-- ============================================================== -->
-        <!-- End Container fluid  -->
-        <!-- ============================================================== -->
-    </div>
-    <!-- ============================================================== -->
-    <!-- End page wrapper  -->
-    <!-- ============================================================== -->
+
+    <main class="kd-main-content flex-grow-1">
+      <div class="container-fluid px-0" style="max-width: 1320px;">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </div>
+  <app-footer></app-footer>
 </div>

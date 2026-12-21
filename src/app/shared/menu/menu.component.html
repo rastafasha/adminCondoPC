@@ -1,96 +1,106 @@
-<!-- ============================================================== -->
-<!-- Left Sidebar - style you can find in sidebar.scss  -->
-<!-- ============================================================== -->
-<aside class="left-sidebar">
-    <!-- Sidebar scroll-->
-    <div class="scroll-sidebar">
-        <!-- Sidebar navigation-->
-        <nav class="sidebar-nav">
-            <ul id="sidebar-nav">
-                <li class="nav-item">
-                    <a class="nav-link collapsed cursor" routerLink="/">
-                        <i class="fas fa-home"></i>
-                        <span>Inicio</span>
-                    </a>
-                </li>
-                <!-- End Dashboard Nav -->
+<!-- Backdrop oscuro en móvil cuando se abre el menú -->
+<div class="kd-sidebar-backdrop d-lg-none" (click)="closeMobileMenu()"></div>
 
-                <!-- menu superadmin y admin -->
+<aside class="kd-sidebar mini-sidebar d-flex flex-column justify-content-between p-3">
+  <div>
+    <!-- Encabezado del Condominio -->
+    <div class="d-flex align-items-center justify-content-between px-2 py-2 mb-3">
+      <div class="d-flex align-items-center gap-2 overflow-hidden">
+        <div class="kd-condo-pill">
+          <i class="fas fa-city"></i>
+        </div>
+        <div class="overflow-hidden">
+          <div class="fw-semibold text-truncate" style="font-size: 0.88rem; color: var(--kd-text-primary);">
+            Parque Central
+          </div>
+          <div class="text-secondary text-truncate" style="font-size: 0.72rem;">
+            Gestión Condominio
+          </div>
+        </div>
+      </div>
 
-                <div *ngIf="user.role === 'SUPERADMIN_ROLE' || user.role === 'ADMIN_ROLE'  ">
-                    <li class="nav-item">
-                        <a class="nav-link collapsed cursor" routerLink="/dashboard/payments" routerLinkActive="active">
-                            <i class="fas fa-chart-pie"></i>
-                            <span>Pagos</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link collapsed cursor" routerLink="/dashboard/facturacion" routerLinkActive="active">
-                            <i class="fas fa-chart-line"></i>
-                            <span>Facturación</span>
-                        </a>
-                    </li>
-                     <!-- <li class="nav-item">
-                        <a class="nav-link collapsed cursor" routerLink="/dashboard/trasnferencias" routerLinkActive="active">
-                            <i class="fas fa-money"></i>
-                            <span>Transferencias</span>
-                        </a>
-                    </li> -->
-                    <li class="nav-item" >
-                        <a class="nav-link collapsed cursor" routerLink="/dashboard/users" routerLinkActive="active">
-                            <i class="fas fa-users"></i>
-                            <span>Usuarios</span>
-                        </a>
-                    </li>
-                    
-                    
-                    
-                    <li class="nav-item">
-                        <a class="nav-link collapsed cursor" [routerLink]="['/dashboard/profile/', user.uid]" routerLinkActive="active">
-                            <i class="fas fa-user"></i>
-                            <span>Mi Cuenta</span>
-                        </a>
-                    </li>
-                    <li class="nav-item" >
-                        <a class="nav-link collapsed cursor" routerLink="/dashboard/configuraciones" routerLinkActive="active">
-                            <i class="fas fa-cogs"> </i>
-                            <span>Configuraciones</span>
-                        </a>
-                    </li>
-                    <!-- End Payments Page Nav -->
-                </div>
-
-                <!-- menu superadmin y admin -->
-
-
-                <div *ngIf="user.role === 'USER_ROLE' ">
-                    <li class="nav-item">
-                        <a class="nav-link collapsed cursor" [routerLink]="['/dashboard/profile/', user.uid]" routerLinkActive="active">
-                            <i class="fas fa-user-md"></i>
-                            <span>Mi Cuenta</span>
-                        </a>
-                    </li>
-                    
-                    <!-- End Payments Page Nav -->
-                </div>
-
-                
-
-                <li class="nav-item">
-                    <a class="nav-link collapsed cursor" (click)="logout()">
-                        <i class="fas fa-power-off"></i>
-                        <span>Salir</span>
-                    </a>
-                </li>
-                <!-- End Contact Page Nav -->
-
-
-            </ul>
-        </nav>
-        <!-- End Sidebar navigation -->
+      <!-- Botón cerrar solo en móvil -->
+      <button
+        type="button"
+        class="btn btn-sm border-0 text-secondary d-lg-none"
+        (click)="closeMobileMenu()"
+        aria-label="Cerrar menú">
+        <i class="fas fa-times"></i>
+      </button>
     </div>
-    <!-- End Sidebar scroll-->
+
+    <!-- Sección Principal -->
+    <div class="kd-nav-section-label px-3 mb-2">Operaciones</div>
+    <nav class="nav flex-column gap-1 mb-4">
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeMobileMenu()"
+        class="kd-nav-item">
+        <i class="fas fa-home"></i>
+        <span>Inicio</span>
+      </a>
+
+      <a
+        routerLink="/dashboard/payments"
+        routerLinkActive="active"
+        (click)="closeMobileMenu()"
+        class="kd-nav-item">
+        <i class="fas fa-credit-card"></i>
+        <span>Pagos</span>
+      </a>
+
+      <a
+        routerLink="/dashboard/facturacion"
+        routerLinkActive="active"
+        (click)="closeMobileMenu()"
+        class="kd-nav-item">
+        <i class="fas fa-file-invoice-dollar"></i>
+        <span>Facturación</span>
+      </a>
+
+      <a
+        routerLink="/dashboard/users"
+        routerLinkActive="active"
+        (click)="closeMobileMenu()"
+        class="kd-nav-item">
+        <i class="fas fa-users"></i>
+        <span>Usuarios</span>
+      </a>
+    </nav>
+
+    <!-- Sección Sistema -->
+    <div class="kd-nav-section-label px-3 mb-2">Sistema</div>
+    <nav class="nav flex-column gap-1">
+      <a
+        [routerLink]="['/dashboard/profile/', user.uid]"
+        routerLinkActive="active"
+        (click)="closeMobileMenu()"
+        class="kd-nav-item">
+        <i class="fas fa-user-cog"></i>
+        <span>Mi Cuenta</span>
+      </a>
+
+      <a
+        routerLink="/dashboard/configuraciones"
+        routerLinkActive="active"
+        (click)="closeMobileMenu()"
+        class="kd-nav-item">
+        <i class="fas fa-sliders-h"></i>
+        <span>Configuraciones</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Pie del Sidebar: Cerrar Sesión -->
+  <div class="pt-3 border-top" style="border-color: var(--kd-border) !important;">
+    <button
+      type="button"
+      (click)="logout()"
+      class="kd-nav-item kd-nav-logout w-100 border-0 bg-transparent text-start">
+      <i class="fas fa-sign-out-alt"></i>
+      <span>Salir</span>
+    </button>
+  </div>
 </aside>
-<!-- ============================================================== -->
-<!-- End Left Sidebar - style you can find in sidebar.scss  -->
-<!-- ============================================================== -->

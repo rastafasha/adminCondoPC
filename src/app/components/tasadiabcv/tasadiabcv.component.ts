@@ -6,7 +6,7 @@ import { LoadingComponent } from "../../shared/loading/loading.component";
 
 @Component({
   selector: 'app-tasadiabcv',
-  imports: [CommonModule, RouterLink, NgIf, LoadingComponent],
+  imports: [CommonModule, RouterLink, LoadingComponent],
   templateUrl: './tasadiabcv.component.html',
   styleUrls: ['./tasadiabcv.component.css']
 })
@@ -24,9 +24,8 @@ export class TasadiabcvComponent {
   }
   ngOnInit() {
     this.getTasaDBcvdelDia();
-    // console.log(this.user);
-    let USER = localStorage.getItem("user");
-    this.user = JSON.parse(USER ? USER: '');
+    const USER = localStorage.getItem('user');
+    this.user = USER ? JSON.parse(USER) : null;
   }
   getTasaDBcvdelDia() {
     this.isLoading = true;

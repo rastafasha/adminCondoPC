@@ -1,10 +1,122 @@
+/* Cuadrícula de 2 columnas para las píldoras de canal */
+.kd-channels-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+}
 
-.btn-outline-primary.rounded-circle {
-  width: 32px;
-  height: 32px;
-  display: flex;
+@media (max-width: 576px) {
+  .kd-channels-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Diseño de cada píldora estilo Apple / Zlip */
+.kd-channel-pill {
   align-items: center;
+  background-color: var(--kd-bg-surface);
+  border: 1.5px solid var(--kd-border-strong);
+  border-radius: 14px;
+  color: var(--kd-text-primary);
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  overflow: hidden;
+  padding: 10px 12px;
+  transition: var(--kd-transition);
+  width: 100%;
+}
+
+.kd-channel-pill:hover {
+  background-color: var(--kd-bg-subtle);
+  border-color: var(--kd-accent);
+  transform: translateY(-1px);
+}
+
+.kd-channel-pill.active {
+  background-color: var(--kd-accent);
+  border-color: var(--kd-accent);
+  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.22);
+  color: #FFFFFF;
+}
+
+.kd-pill-icon {
+  align-items: center;
+  background-color: var(--kd-bg-subtle);
+  border-radius: 10px;
+  color: var(--kd-text-primary);
+  display: flex;
+  font-size: 0.95rem;
+  height: 34px;
   justify-content: center;
-  border-width: 2px;
-  font-weight: bold;
+  min-width: 34px;
+  transition: var(--kd-transition);
+  width: 34px;
+}
+
+.kd-channel-pill.active .kd-pill-icon {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.kd-pill-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.kd-pill-title {
+  font-size: 0.84rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kd-pill-sub {
+  color: var(--kd-text-secondary);
+  font-size: 0.7rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kd-channel-pill.active .kd-pill-sub {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Select pequeño para Activar/Inactivar */
+.kd-status-select-sm {
+  background-color: var(--kd-bg-subtle);
+  border: 1px solid var(--kd-border);
+  border-radius: 8px;
+  color: var(--kd-text-primary);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 5px 10px;
+}
+
+/* Botones de acción en tabla */
+.kd-action-btn {
+  align-items: center;
+  background: var(--kd-bg-subtle);
+  border: none;
+  border-radius: 10px;
+  color: var(--kd-text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  height: 32px;
+  justify-content: center;
+  transition: var(--kd-transition);
+  width: 32px;
+}
+
+.kd-action-btn:hover {
+  background: var(--kd-accent-soft);
+  color: var(--kd-accent);
+}
+
+.kd-action-danger:hover {
+  background: var(--kd-danger-soft);
+  color: var(--kd-danger);
 }

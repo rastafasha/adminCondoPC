@@ -61,6 +61,30 @@ export class TiposdepagoComponent implements OnInit {
   isEditMode: boolean = false;
   editingPayment: PaymentMethod | null = null;
 
+  canalesPago = [
+  {
+    value: 'Transferencia',
+    label: 'Transferencia',
+    sublabel: 'Bancaria Nacional',
+    icon: 'fas fa-university'
+  },
+  {
+    value: 'Pago Móvil',
+    label: 'Pago Móvil',
+    sublabel: 'Venezuela · Inmediato',
+    icon: 'fas fa-mobile-alt'
+  },
+  {
+    value: 'Zelle',
+    label: 'Zelle (USD)',
+    sublabel: 'Transferencia rápida',
+    icon: 'fas fa-bolt'
+  }
+];
+
+selectedTipo: string = '';
+paymentForm!:FormsModule;
+
   info = `
   <p>En esta sección podrás:</p>
           <ul>
@@ -97,6 +121,11 @@ export class TiposdepagoComponent implements OnInit {
   selectedType(tipodepago: PaymentMethod) {
     this.tipoSeleccionado = tipodepago;
   }
+
+  seleccionarCanal(valor: string): void {
+  this.tipo = valor;
+  this.pagoSeleccionado = valor;
+}
 
   editPayment(tipodepago: PaymentMethod) {
     this.editingPayment = { ...tipodepago };

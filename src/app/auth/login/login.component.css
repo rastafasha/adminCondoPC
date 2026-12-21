@@ -1,360 +1,80 @@
-.main {
-    width: 350px;
-    height: 90vh;
-    background: red;
-    overflow: hidden;
-    position: relative;
-    border-radius: 10px;
-    box-shadow: 0px -30px 50px #000;
-    background: #353888;
-    /* Old browsers */
-    background: -moz-linear-gradient(top, var(--azulclaro) 0%, var(--azul) 100%);
-    /* FF3.6-15 */
-    background: -webkit-linear-gradient(top, var(--azulclaro) 0%, var(--azul) 100%);
-    /* Chrome10-25,Safari5.1-6 */
-    background: linear-gradient(to bottom, var(--azulclaro) 0%, var(--azul) 100%);
-    /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
-    filter: progid: DXImageTransform.Microsoft.gradient( startColorstr='#353888', endColorstr='#774477', GradientType=0);
-    /* IE6-9 */
+.kd-auth-wrapper {
+  background-color: var(--kd-bg-canvas);
 }
 
-
-/* nuevo */
-
-.loginregister {
-    margin: 0;
-    padding: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    font-family: 'Jost', sans-serif;
-    background: linear-gradient(to bottom, #0f0c29, var(--azul), var(--azulclaro));
+.kd-auth-card {
+  background: var(--kd-bg-surface);
+  border: 1px solid var(--kd-border);
+  border-radius: var(--kd-radius-xl);
+  box-shadow: var(--kd-shadow-float);
+  max-width: 420px;
+  padding: 36px 32px;
+  width: 100%;
 }
 
-#chk {
-    display: none;
+.kd-brand-icon {
+  align-items: center;
+  background: linear-gradient(135deg, #0071E3 0%, #42A1FF 100%);
+  border-radius: 16px;
+  color: #FFFFFF;
+  display: flex;
+  font-size: 1.35rem;
+  height: 52px;
+  justify-content: center;
+  width: 52px;
 }
 
-.signup {
-    position: relative;
-    width: 100%;
-    height: auto;
+/* Segmented Control Estilo iOS */
+.kd-segmented-control {
+  background-color: var(--kd-bg-subtle);
+  border-radius: 12px;
+  display: grid;
+  gap: 4px;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
 }
 
-.signup label {
-    color: var(--white);
-    justify-content: center;
-    display: flex;
-    margin: -45px 20px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .5s ease-in-out;
+.kd-segment-btn {
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+  color: var(--kd-text-secondary);
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 8px 12px;
+  transition: var(--kd-transition);
 }
 
-label {
-    color: var(--white);
-    justify-content: center;
-    display: flex;
-    margin: 60px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .5s ease-in-out;
+.kd-segment-btn.active {
+  background-color: var(--kd-bg-surface);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  color: var(--kd-text-primary);
+  font-weight: 600;
 }
 
-.login label {
-    justify-content: center;
-    display: flex;
-    font-weight: bold;
-    cursor: pointer;
-    margin: 0;
-    transition: .5s ease-in-out;
+/* Botón Ojo Contraseña */
+.kd-eye-btn {
+  background: transparent;
+  border: none;
+  color: var(--kd-text-secondary);
+  cursor: pointer;
+  padding: 4px 8px;
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: var(--kd-transition);
 }
 
-.signup label h1 {
-    color: var(--white);
-    font-size: 2.3em;
-    justify-content: center;
-    display: flex;
-    margin: 60px 20px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .5s ease-in-out;
+.kd-eye-btn:hover {
+  color: var(--kd-accent);
 }
 
-.signup p {
-    font-size: 14px;
-    margin: 0;
-    padding: 0;
-    text-align: left;
-    display: flex;
-    width: 80%;
-    margin: auto;
-    flex-direction: row;
-    align-content: center;
-    justify-content: flex-start;
-    color: var(--white);
-}
-
-.signup p span {
-    color: red;
-}
-
-.signup label p {
-    color: var(--white);
-    font-size: 14px;
-    justify-content: center;
-    display: flex;
-    margin: 60px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .5s ease-in-out;
-}
-
-.signup .form-control {
-    background: #e0dede;
-    justify-content: center;
-    display: flex;
-    border: none;
-    outline: none;
-    border-radius: 5px;
-    margin: auto;
-    width: 80%;
-    margin-bottom: 20px;
-    transition: .5s ease-in-out;
-}
-
-.signup .form-control,
-.login .form-control {
-    background: #e0dede;
-    justify-content: center;
-    display: flex;
-    border: none;
-    outline: none;
-    border-radius: 5px;
-    margin: auto;
-    width: auto;
-    margin-bottom: 20px;
-    transition: .5s ease-in-out;
-}
-
-input {
-    justify-content: center;
-    display: flex;
-    border: none;
-    outline: none;
-    border-radius: 5px;
-}
-
-.login input {
-    justify-content: center;
-    display: flex;
-    border-radius: 5px;
-}
-
-button {
-    width: 60%;
-    height: 40px;
-    margin: 10px auto;
-    justify-content: center;
-    display: block;
-    color: var(--white);
-    background: var(--azulclaro);
-    font-size: 1em;
-    font-weight: bold;
-    margin-top: 10px;
-    outline: none;
-    border: 1px solid var(--white);
-    border-radius: 5px;
-    transition: .2s ease-in;
-    cursor: pointer;
-}
-
-button:hover {
-    background: var(--azulclaro);
-}
-
-.login {
-    height: 500px;
-    display: flex;
-    position: absolute;
-    width: 100%;
-    background: #eee;
-    border-radius: 60% / 10%;
-    transform: translateY(50px);
-    transition: .8s ease-in-out;
-    justify-content: center;
-    align-content: center;
-    z-index: 9999;
-}
-
-.login label {
-    color: var(--azulclaro);
-    transform: scale(.6);
-}
-
-.login label h1 {
-    color: var(--azulclaro);
-    font-size: 2.3em;
-    justify-content: center;
-    display: flex;
-    margin-bottom: 40px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .5s ease-in-out;
-    transform: translate(0px, -10px)
-}
-
-.rememb {
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    color: #fff;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-#chk:checked~.login {
-    transform: translateY(-400px);
-}
-
-#chk:checked~.login label {
-    transform: scale(1);
-}
-
-
-
-#chk:checked~.login label h1 {
-    transform: translate(0px, 30px);
-}
-
-#chk:checked~.signup label {
-    transform: scale(.6);
-}
-
-#chk:checked~.signup .form-control {
-    transform: scale(.5);
-    transform: translateY(50px);
-}
-
-.main img {
-    width: 30%;
-    height: auto;
-    margin: auto;
-    display: flex;
-    margin-top: 30px;
-}
-
-.signup .checkbox {
-    display: flex;
-    align-content: center;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-}
-
-@media(min-width:768px) and (max-width:990px) {
-    .main {
-        width: 350px;
-        height: 600px;
-        border-radius: 0px;
-    }
-}
-
-@media(min-width:990px) and (max-width:1200px) {
-    .main {
-        width: 350px;
-        height: 600px;
-        border-radius: 0px;
-    }
-}
-
-@media(min-width:1200px)  {
-    .main {
-        width: 350px;
-        height: 600px;
-        border-radius: 0px;
-    }
-}
-
-@media(min-width:1260px)  {
-    .main {
-        width: 350px;
-        height: 600px;
-        border-radius: 0px;
-    }
-}
-@media(min-width:768px) {
-    .loginregister {
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-    }
-    /* .main {
-        width: 350px;
-        height: 76vh;
-        border-radius: 0px;
-    } */
-    .main img {
-        width: 25%;
-    }
-    .login {
-        height: 100vh;
-        transform: translateY(60px);
-        border-radius: 140% / 10%;
-    }
-    #chk:checked~.login {
-        transform: translateY(-390px);
-    }
-}
-
-@media(max-width:375px) {
-    #chk:checked~.login {
-        transform: translateY(-330px);
-    }
-    .login {
-        height: 580px;
-    }
-
-}
-
-#google-btn{
-    width: 100%;
-    margin: auto;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-}
-
-
-
-.labelgoogle {
-  position: relative; /* Importante para que el icono se ubique respecto a este div */
-}
-
-.password-icon {
-    position: absolute;
-    right: 1.2rem;
-    top: 50%; /* Centrado exacto */
-    transform: translate(-70px, -3px); /* Ajuste fino según tu padding */
-    cursor: pointer;
-    z-index: 101;
-    color: #0d6efd; /* Veo que ya tiene color, ¡se ve genial! */
-}
-
-.password-icon:hover {
-  color: #0d6efd; /* Color azul al pasar el mouse */
-}
-
-/* Ajuste para que el texto no choque con el ojo al escribir mucho */
-.input {
-  padding-right: 3.5rem !important; 
-}
-
-.input:where(:focus, :not(:placeholder-shown)) + .label__name {
-    /* transform: translateY(-140%) scale(.75); Cambiado de -50% a -140% */
-    background-color: #fff;
-    padding: 0 4px; /* Un poco de padding lateral para que el fondo blanco tape la línea del borde */
-    margin-left: 0.8rem;
+/* Mensajes de Validación */
+.kd-error-text {
+  color: var(--kd-danger);
+  font-size: 0.78rem;
+  font-weight: 500;
+  margin-top: 5px;
 }

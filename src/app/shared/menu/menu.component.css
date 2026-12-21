@@ -1,3 +1,106 @@
-.hide-menu {
+.kd-sidebar {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: var(--kd-bg-glass);
+  border-right: 1px solid var(--kd-border);
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+  position: fixed;
+  top: 64px; /* Arranca justo debajo del header de 64px */
+  transition: transform 0.28s cubic-bezier(0.25, 0.1, 0.25, 1);
+  width: 250px;
+  z-index: 1025;
+}
+
+.kd-condo-pill {
+  align-items: center;
+  background: var(--kd-accent-soft);
+  border-radius: 10px;
+  color: var(--kd-accent);
+  display: flex;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  height: 34px;
+  justify-content: center;
+  width: 34px;
+}
+
+.kd-nav-section-label {
+  color: var(--kd-text-tertiary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.kd-nav-item {
+  align-items: center;
+  border-radius: var(--kd-radius-sm);
+  color: var(--kd-text-secondary);
+  cursor: pointer;
+  display: flex;
+  font-size: 0.9rem;
+  font-weight: 500;
+  gap: 12px;
+  padding: 10px 14px;
+  text-decoration: none;
+  transition: var(--kd-transition);
+}
+
+.kd-nav-item i {
+  font-size: 0.95rem;
+  text-align: center;
+  width: 18px;
+}
+
+.kd-nav-item:hover {
+  background: var(--kd-bg-subtle);
+  color: var(--kd-text-primary);
+}
+
+.kd-nav-item.active {
+  background: var(--kd-accent-soft);
+  color: var(--kd-accent);
+  font-weight: 600;
+}
+
+.kd-nav-logout {
+  color: var(--kd-danger);
+}
+
+.kd-nav-logout:hover {
+  background: var(--kd-danger-soft);
+  color: var(--kd-danger);
+}
+
+/* =========================================================
+   COMPORTAMIENTO RESPONSIVE (Móvil / Tablet < 992px)
+   ========================================================= */
+@media (max-width: 991.98px) {
+  .kd-sidebar {
+    top: 0; /* En móvil cubre todo el alto (100vh) sobre el header */
+    transform: translateX(-100%);
+    width: 270px;
+    z-index: 1045;
+  }
+
+  .kd-sidebar.show-sidebar {
+    box-shadow: var(--kd-shadow-float);
+    transform: translateX(0);
+  }
+
+  .kd-sidebar-backdrop {
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(4px);
     display: none;
+    inset: 0;
+    position: fixed;
+    z-index: 1040;
+  }
+
+  .kd-sidebar.show-sidebar + .kd-sidebar-backdrop,
+  :host:has(.kd-sidebar.show-sidebar) .kd-sidebar-backdrop {
+    display: block;
+  }
 }

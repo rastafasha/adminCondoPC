@@ -1,1 +1,199 @@
 /* You can add global styles to this file, and also import other style files */
+/* ==========================================================================
+   KONDOA DESIGN SYSTEM — Apple / iOS Inspired (CSS Puro)
+   ========================================================================== */
+:root {
+  /* Superficies y Fondos */
+  --kd-bg-canvas: #F5F5F7;
+  --kd-bg-surface: #FFFFFF;
+  --kd-bg-glass: rgba(255, 255, 255, 0.78);
+  --kd-bg-subtle: #F2F2F7;
+
+  /* Textos */
+  --kd-text-primary: #1D1D1F;
+  --kd-text-secondary: #6E6E73;
+  --kd-text-tertiary: #86868B;
+
+  /* Acentos y Semántica (iOS System Colors) */
+  --kd-accent: #0071E3;
+  --kd-accent-hover: #0077ED;
+  --kd-accent-soft: rgba(0, 113, 227, 0.12);
+
+  --kd-success: #248A3D;
+  --kd-success-soft: rgba(52, 199, 89, 0.14);
+
+  --kd-warning: #B25000;
+  --kd-warning-soft: rgba(255, 149, 0, 0.15);
+
+  --kd-danger: #D70015;
+  --kd-danger-soft: rgba(255, 59, 48, 0.14);
+
+  /* Bordes, Radios y Sombras */
+  --kd-border: rgba(0, 0, 0, 0.06);
+  --kd-border-strong: rgba(0, 0, 0, 0.12);
+  --kd-radius-sm: 10px;
+  --kd-radius-md: 14px;
+  --kd-radius-lg: 20px;
+  --kd-radius-xl: 24px;
+  --kd-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --kd-shadow-float: 0 12px 32px rgba(0, 0, 0, 0.08);
+  --kd-transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Soporte Modo Oscuro (Opcional desde el switch del Admin) */
+[data-theme="dark"] {
+  --kd-bg-canvas: #000000;
+  --kd-bg-surface: #1C1C1E;
+  --kd-bg-glass: rgba(28, 28, 30, 0.78);
+  --kd-bg-subtle: #2C2C2E;
+  --kd-text-primary: #F5F5F7;
+  --kd-text-secondary: #98989D;
+  --kd-text-tertiary: #636366;
+  --kd-border: rgba(255, 255, 255, 0.08);
+  --kd-border-strong: rgba(255, 255, 255, 0.16);
+  --kd-shadow-card: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Base y Tipografía */
+body {
+  background-color: var(--kd-bg-canvas);
+  color: var(--kd-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.011em;
+  margin: 0;
+}
+
+/* Cifras Tabulares para USD, Bs. y Tasas BCV */
+.kd-tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Tarjetas Bento */
+.kd-card {
+  background: var(--kd-bg-surface);
+  border: 1px solid var(--kd-border);
+  border-radius: var(--kd-radius-lg);
+  box-shadow: var(--kd-shadow-card);
+  padding: 24px;
+  transition: var(--kd-transition);
+}
+
+/* Inputs Estilo iOS */
+.kd-input {
+  background-color: var(--kd-bg-subtle);
+  border: 1px solid transparent;
+  border-radius: var(--kd-radius-md);
+  color: var(--kd-text-primary);
+  font-size: 0.95rem;
+  padding: 12px 16px;
+  transition: var(--kd-transition);
+  width: 100%;
+}
+
+.kd-input:focus {
+  background-color: var(--kd-bg-surface);
+  border-color: var(--kd-accent);
+  box-shadow: 0 0 0 4px var(--kd-accent-soft);
+  outline: none;
+}
+
+/* Botones Principales */
+.kd-btn-primary {
+  background-color: var(--kd-accent);
+  border: none;
+  border-radius: var(--kd-radius-md);
+  color: #FFFFFF;
+  font-weight: 500;
+  padding: 12px 20px;
+  transition: var(--kd-transition);
+}
+
+.kd-btn-primary:hover {
+  background-color: var(--kd-accent-hover);
+  transform: translateY(-1px);
+}
+
+/* Badges Píldora Translúcidos */
+.kd-badge {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 600;
+  gap: 6px;
+  padding: 4px 12px;
+}
+
+.kd-badge-success { background: var(--kd-success-soft); color: var(--kd-success); }
+.kd-badge-warning { background: var(--kd-warning-soft); color: var(--kd-warning); }
+.kd-badge-danger  { background: var(--kd-danger-soft);  color: var(--kd-danger); }
+.kd-badge-neutral { background: var(--kd-bg-subtle);    color: var(--kd-text-secondary); }
+
+/* Tablas Limpias sin Cuadrícula */
+.kd-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.kd-table thead th {
+  border-bottom: 1px solid var(--kd-border);
+  color: var(--kd-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 12px 16px;
+  text-transform: uppercase;
+}
+
+.kd-table tbody td {
+  border-bottom: 1px solid var(--kd-border);
+  font-size: 0.92rem;
+  padding: 16px;
+  vertical-align: middle;
+}
+
+.kd-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.kd-table tbody tr:hover {
+  background-color: rgba(0, 0, 0, 0.015);
+}
+
+
+/* pagecomponentStyle */
+.kd-app-shell {
+  background-color: var(--kd-bg-canvas);
+}
+
+.kd-app-body {
+  min-width: 0;
+  padding-top: 64px; /* Compensa la altura exacta del header fijo */
+}
+
+.kd-main-content {
+  min-width: 0;
+  padding: 24px 20px 48px;
+  width: 100%;
+}
+
+/* En Desktop (>= 992px), deja el espacio exacto del sidebar fijo de 250px */
+@media (min-width: 992px) {
+  .kd-main-content {
+    margin-left: 250px;
+    padding: 32px 32px 56px;
+    width: calc(100% - 250px);
+  }
+}
+
+/* Anulación de clases heredadas del template antiguo */
+.page-wrapper,
+.container-fluid {
+  margin-left: 0 !important;
+}
+
+
+

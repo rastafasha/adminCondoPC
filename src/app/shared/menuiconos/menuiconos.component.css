@@ -1,0 +1,66 @@
+.kd-shortcut-tile {
+  align-items: flex-start;
+  background-color: var(--kd-bg-subtle);
+  border: 1px solid transparent;
+  border-radius: var(--kd-radius-md);
+  color: var(--kd-text-primary);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px;
+  text-decoration: none;
+  transition: var(--kd-transition);
+}
+
+.kd-shortcut-tile:hover {
+  background-color: var(--kd-bg-surface);
+  border-color: var(--kd-border-strong);
+  box-shadow: var(--kd-shadow-card);
+  color: var(--kd-text-primary);
+  transform: translateY(-2px);
+}
+
+.kd-shortcut-icon {
+  align-items: center;
+  border-radius: 12px;
+  display: flex;
+  font-size: 1.05rem;
+  height: 40px;
+  justify-content: center;
+  margin-bottom: 12px;
+  width: 40px;
+}
+
+/* Paleta de iconos suaves estilo iOS */
+.kd-icon-blue {
+  background: rgba(0, 113, 227, 0.12);
+  color: #0071E3;
+}
+
+.kd-icon-green {
+  background: rgba(52, 199, 89, 0.14);
+  color: #248A3D;
+}
+
+.kd-icon-indigo {
+  background: rgba(88, 86, 214, 0.13);
+  color: #5856D6;
+}
+
+.kd-icon-gray {
+  background: rgba(142, 142, 147, 0.15);
+  color: #636366;
+}
+
+.kd-shortcut-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 2px;
+}
+
+.kd-shortcut-sub {
+  color: var(--kd-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}

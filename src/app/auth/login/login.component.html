@@ -1,103 +1,197 @@
-<div class="loginregister animated fadeIn">
-    <div class="main">
-        <input type="checkbox" id="chk" aria-hidden="true">
-        <!-- <img src="./assets/svg/logo-zlipmenu_logotipo.svg" alt=""> -->
-        <img src="./assets/images/logoBuildPC.jpeg" style="border-radius: 100px;" alt="">
-        <div class="signup">
-            <app-loading *ngIf="isLoading"></app-loading>
-            <form *ngIf="!isLoading" [formGroup]="loginForm" id="loginform" (ngSubmit)="login()" autocapitalize="off">
-                <label for="chk" aria-hidden="true"><h1>Login</h1></label>
-                <div class="form-group ">
-                    <div class="col-xs-12">
-                        <input type="text" id="email" formControlName="email" class="form-control" placeholder="Correo Electrónico" required>
+<div class="kd-auth-wrapper d-flex align-items-center justify-content-center min-vh-100 p-3">
+  <div class="kd-auth-card kd-card">
 
-                    </div>
-                </div>
-                <div class="form-group ">
-                    <div class="col-xs-12">
-
-                        <input type="password" [type]="hidePassword ? 'password' : 'text'" formControlName="password" class="form-control " id="password" placeholder="Contraseña" required>
-                        <!-- El icono del ojo -->
-                                        <span class="password-icon" (click)="togglePassword()">
-                                            <i [ngClass]="hidePassword ? 'fas fa-eye' : 'fas fa-eye-slash'"></i>
-                                        </span>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="form-check rememb">
-                        <input class="form-check-input" type="checkbox" formControlName="remember" id="remember">
-                        <label class="form-check-label" for="remember">Recuerdame</label>
-                    </div>
-                    <br>
-                    <div class="col-sm-12 text-center">
-                        <a routerLink="/password-reset" id="to-recover" class="text-light ">
-                            <i class="fas fa-lock m-r-5"></i> Olvido Contraseña?</a>
-                        <br>
-                        <!-- <br> Don't have an account? <a routerLink="/registro" class="text-primary m-l-5"><b>Sign Up</b></a> -->
-                    </div>
-                </div>
-                <button (click)="login()">Entrar</button>
-                <!-- <div class="row">
-                    <div class="col-xs-12 col-sm-12 col-md-12 m-t-10 text-center" id="google-btn">
-                        <div id="my-signin2"></div>
-                    </div>
-                </div> -->
-                <br>
-                <!-- <p class="text-light text-center" style="display: flex;
-                flex-direction: column;"> No posee cuenta? </p> -->
-            </form>
-        </div>
-
-        <div class="login">
-            <form  *ngIf="!isLoading"[formGroup]="registerForm" (ngSubmit)="crearUsuario()" autocapitalize="off" style="margin-top: 10px;">
-                <label for="chk" aria-hidden="true"><h1>Registro</h1></label>
-
-                <div class="form-group ">
-                    <div class="col-xs-12">
-                        <input class="form-control" type="text" formControlName="username" placeholder="Nombre de Usuario">
-                    </div>
-                </div>
-                <div class="form-group ">
-                    <div class="col-xs-12">
-                        <input class="form-control" type="text" formControlName="numdoc" placeholder="Cédula / Id">
-                    </div>
-                </div>
-                <div class="form-group ">
-                    <div class="col-xs-12">
-                        <input class="form-control" type="text" formControlName="email" placeholder="Correo Electrónico">
-                    </div>
-                </div>
-                <div class="form-group ">
-                    <div class="col-xs-12">
-                        <input class="form-control" type="password" formControlName="password" placeholder="Contraseña">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <div class="col-xs-12">
-                        <input class="form-control" type="password" formControlName="confirmPassword" placeholder="Confirmar Contraseña">
-                    </div>
-                </div>
-                <!-- <div class="form-group row">
-                    <div class="col-md-12">
-                        <div class="checkbox checkbox-primary p-t-0">
-                            <input id="checkbox-signup" formControlName="terminos" type="checkbox">
-                            <label for="checkbox-signup"> Acepto las <a href="javascript:void(0)"  data-bs-toggle="modal" data-bs-target="#condiciones">Condiciones </a></label>
-                        </div>
-                    </div>
-                </div> -->
-                <div class="row">
-                    <div class="col text-danter">
-                        <p *ngIf="campoNoValido('username')"><span>*</span> El username es obligatorio</p>
-                        <p *ngIf="campoNoValido('email')"><span>*</span> El email es obligatorio y debe ser valido</p>
-                        <p *ngIf="campoNoValido('numdoc')"><span>*</span> El Id es obligatorio y debe ser valido</p>
-                        <!-- <p *ngIf="aceptaTerminos()"><span>*</span> Debe aceptar las condiciones de uso</p> -->
-                        <p *ngIf="passwordNoValido()"><span>*</span> La Contraseña deben ser iguales </p>
-                    </div>
-                </div>
-                <button (click)="crearUsuario()">Registrarme</button>
-            </form>
-        </div>
+    <!-- Cabecera de Marca -->
+    <div class="text-center mb-4">
+      <div class="kd-brand-icon mx-auto mb-3">
+        <i class="fas fa-building"></i>
+      </div>
+      <h1 class="h4 fw-semibold mb-1">Kondoa</h1>
+      <p class="text-secondary small mb-0">
+        {{ activeTab() === 'login' ? 'Inicia sesión en el panel administrativo' : 'Crea una cuenta de administrador' }}
+      </p>
     </div>
+
+    <!-- Segmented Control Estilo iOS (Alterna Login / Registro sin cortinas) -->
+    <div class="kd-segmented-control mb-4">
+      <button
+        type="button"
+        class="kd-segment-btn"
+        [class.active]="activeTab() === 'login'"
+        (click)="activeTab.set('login')">
+        Entrar
+      </button>
+      <button
+        type="button"
+        class="kd-segment-btn"
+        [class.active]="activeTab() === 'register'"
+        (click)="activeTab.set('register')">
+        Registro
+      </button>
+    </div>
+
+    <!-- ==========================================
+         FORMULARIO DE INICIO DE SESIÓN
+         ========================================== -->
+    @if (activeTab() === 'login') {
+      <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+        <div class="mb-3">
+          <label class="form-label small fw-medium text-secondary">Correo electrónico</label>
+          <input
+            type="email"
+            formControlName="email"
+            class="kd-input"
+            placeholder="correo@condominio.com" />
+        </div>
+
+        <div class="mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <label class="form-label small fw-medium text-secondary mb-0">Contraseña</label>
+            <a routerLink="/forgot-password" class="small text-decoration-none" style="color: var(--kd-accent)">
+              ¿Olvidó su contraseña?
+            </a>
+          </div>
+
+          <div class="position-relative">
+            <input
+              [type]="hidePassword ? 'password' : 'text'"
+              formControlName="password"
+              class="kd-input pe-5"
+              placeholder="••••••••" />
+            <button
+              type="button"
+              class="kd-eye-btn"
+              (click)="togglePassword()"
+              aria-label="Mostrar u ocultar contraseña">
+              <i class="fas" [ngClass]="hidePassword ? 'fa-eye' : 'fa-eye-slash'"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Recuérdame -->
+        <div class="d-flex align-items-center justify-content-between mb-4">
+          <div class="form-check">
+            <input
+              type="checkbox"
+              id="rememberCheck"
+              formControlName="remember"
+              class="form-check-input" />
+            <label for="rememberCheck" class="form-check-label small text-secondary">
+              Recuérdame
+            </label>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="kd-btn-primary w-100 fw-semibold d-flex align-items-center justify-content-center gap-2"
+          [disabled]="isLoading">
+          @if (isLoading) {
+            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            <span>Verificando...</span>
+          } @else {
+            <span>Entrar</span>
+          }
+        </button>
+
+      </form>
+    }
+
+    <!-- ==========================================
+         FORMULARIO DE REGISTRO
+         ========================================== -->
+    @if (activeTab() === 'register') {
+      <form [formGroup]="registerForm" (ngSubmit)="crearUsuario()">
+
+        <div class="mb-3">
+          <label class="form-label small fw-medium text-secondary">Nombre de usuario</label>
+          <input
+            type="text"
+            formControlName="username"
+            class="kd-input"
+            placeholder="Ej. JuntaCondominio" />
+          @if (campoNoValido('username')) {
+            <div class="kd-error-text">El username es obligatorio</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small fw-medium text-secondary">Correo electrónico</label>
+          <input
+            type="email"
+            formControlName="email"
+            class="kd-input"
+            placeholder="admin@condominio.com" />
+          @if (campoNoValido('email')) {
+            <div class="kd-error-text">El email es obligatorio y debe ser válido</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small fw-medium text-secondary">Documento / RIF / Cédula</label>
+          <input
+            type="text"
+            formControlName="numdoc"
+            class="kd-input kd-tabular"
+            placeholder="V-12345678 / J-123456789" />
+          @if (campoNoValido('numdoc')) {
+            <div class="kd-error-text">El ID es obligatorio y debe ser válido</div>
+          }
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-12 col-sm-6">
+            <label class="form-label small fw-medium text-secondary">Contraseña</label>
+            <input
+              [type]="hidePassword ? 'password' : 'text'"
+              formControlName="password"
+              class="kd-input"
+              placeholder="••••••••" />
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label small fw-medium text-secondary">Confirmar</label>
+            <input
+              [type]="hidePassword ? 'password' : 'text'"
+              formControlName="confirmPassword"
+              class="kd-input"
+              placeholder="••••••••" />
+          </div>
+          @if (passwordNoValido()) {
+            <div class="col-12">
+              <div class="kd-error-text">Las contraseñas deben ser iguales</div>
+            </div>
+          }
+        </div>
+
+        <div class="form-check mb-4">
+          <input
+            type="checkbox"
+            id="terminosCheck"
+            formControlName="terminos"
+            class="form-check-input" />
+          <label for="terminosCheck" class="form-check-label small text-secondary">
+            Acepto los términos y condiciones de servicio
+          </label>
+          @if (aceptaTerminos()) {
+            <div class="kd-error-text">Debes aceptar los términos</div>
+          }
+        </div>
+
+        <button
+          type="submit"
+          class="kd-btn-primary w-100 fw-semibold d-flex align-items-center justify-content-center gap-2"
+          [disabled]="isLoading">
+          @if (isLoading) {
+            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            <span>Creando cuenta...</span>
+          } @else {
+            <span>Registrarme</span>
+          }
+        </button>
+
+      </form>
+    }
+
+  </div>
 </div>
-<!-- <app-modal-condiciones></app-modal-condiciones> -->
