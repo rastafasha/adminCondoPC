@@ -5,14 +5,14 @@
 export const environment = {
   production: false,
   //apirest local
-  apiUrl: "http://localhost:3000/api",
-  apiUrlMedia: "http://localhost:3000/api/uploads",
+  // apiUrl: "http://localhost:3000/api",
+  // apiUrlMedia: "http://localhost:3000/api/uploads",
 
   mediaUrlRemoto: 'https://res.cloudinary.com/dmv6aukai/image/upload/v1741275492/condoParqueCentral/uploads',
   
   //remoto
-  // apiUrl: "https://backend-condoparquecentral-mean.onrender.com/api",
-  // apiUrlMedia: "https://res.cloudinary.com/dmv6aukai/image/upload/v1741275492/condoParqueCentral/uploads",
+  apiUrl: "https://backend-condoparquecentral-mean.onrender.com/api",
+  apiUrlMedia: "https://res.cloudinary.com/dmv6aukai/image/upload/v1741275492/condoParqueCentral/uploads",
 
   clientId: '',
   clientGoogle: ' ',

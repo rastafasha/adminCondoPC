@@ -1,6 +1,6 @@
 {
- "name": "Corpo Capital",
-  "short_name": "Corpo",
+ "name": "Kondoa",
+  "short_name": "Kondoa",
   "description": "Aplicacion para la administracion de condominios",
   "start_url": "./",
   "display": "standalone",
